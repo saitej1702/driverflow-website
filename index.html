@@ -1,947 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DriveFlo - Smart Mileage & Expense Tracking for Tax Deductions</title>
-    <meta name="description" content="DriveFlo helps self-employed drivers track mileage, expenses, and receipts. Maximize your tax deductions with smart business-use calculations.">
-    <meta name="keywords" content="mileage tracker, expense tracker, tax deductions, self-employed, rideshare, delivery driver, CRA, IRS">
-    <link rel="canonical" href="https://drivefloapp.com/">
-    <meta property="og:title" content="DriveFlo - Smart Mileage & Expense Tracking">
-    <meta property="og:description" content="Track mileage, expenses, and receipts. Maximize tax deductions.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://drivefloapp.com/">
-    <meta property="og:image" content="https://drivefloapp.com/images/og-image.png">
-    <link rel="icon" type="image/png" href="images/icon.png">
-    <link rel="apple-touch-icon" href="images/icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#2563EB',
-                        dark: '#080D16',
-                        darkLight: '#0F1A2E',
-                        darkCard: '#111827',
-                    },
-                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
-                }
-            }
-        }
-    </script>
-    <style>
-        html { scroll-behavior: smooth; }
-
-        body { background-color: #080D16; color: #fff; }
-
-        /* Gradient text */
-        .gradient-text {
-            background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 50%, #06B6D4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Glow blob */
-        .hero-glow {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            pointer-events: none;
-        }
-
-        /* Premium card */
-        .premium-card {
-            background: linear-gradient(135deg, #0F1A2E 0%, #0D1626 100%);
-            border: 1px solid rgba(255,255,255,0.07);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-        .premium-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(37,99,235,0.3);
-            box-shadow: 0 20px 60px rgba(37,99,235,0.12);
-        }
-
-        /* Gradient border card */
-        .gradient-border {
-            position: relative;
-            background: linear-gradient(135deg, #0F1A2E, #0D1626);
-            border-radius: 1.25rem;
-        }
-        .gradient-border::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 1.25rem;
-            padding: 1px;
-            background: linear-gradient(135deg, rgba(37,99,235,0.5), rgba(6,182,212,0.2), rgba(37,99,235,0.1));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: destination-out;
-            mask-composite: exclude;
-        }
-
-        /* Shimmer badge */
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 14px;
-            background: rgba(37,99,235,0.12);
-            border: 1px solid rgba(37,99,235,0.3);
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #93C5FD;
-            letter-spacing: 0.02em;
-        }
-
-        /* Section label */
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #3B82F6;
-            margin-bottom: 12px;
-        }
-        .section-label::before {
-            content: '';
-            display: block;
-            width: 20px;
-            height: 2px;
-            background: #3B82F6;
-            border-radius: 2px;
-        }
-
-        /* Nav */
-        nav {
-            background: rgba(8,13,22,0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-
-        /* Fade in */
-        .fade-in {
-            animation: fadeUp 0.7s ease-out forwards;
-            opacity: 0;
-            transform: translateY(24px);
-        }
-        @keyframes fadeUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-        .delay-3 { animation-delay: 0.3s; }
-        .delay-4 { animation-delay: 0.4s; }
-
-        /* Step number */
-        .step-num {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #2563EB, #06B6D4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            font-weight: 800;
-            flex-shrink: 0;
-        }
-
-        /* Pricing Pro border glow */
-        .pro-card {
-            background: linear-gradient(160deg, #0F1D3A 0%, #0A1525 100%);
-            border: 1.5px solid #2563EB;
-            box-shadow: 0 0 40px rgba(37,99,235,0.2), inset 0 1px 0 rgba(255,255,255,0.05);
-        }
-
-        /* Quote card */
-        .quote-card {
-            background: linear-gradient(135deg, #0F1A2E, #0D1626);
-            border: 1px solid rgba(255,255,255,0.06);
-            border-left: 3px solid #2563EB;
-        }
-
-        /* Stats number */
-        .stat-number {
-            font-size: clamp(1.75rem, 8vw, 2.5rem);
-            font-weight: 900;
-            letter-spacing: -0.03em;
-            line-height: 1;
-        }
-
-        /* CTA gradient bg */
-        .cta-bg {
-            background: radial-gradient(ellipse at 50% 0%, rgba(37,99,235,0.18) 0%, transparent 70%),
-                        linear-gradient(180deg, #0F1A2E 0%, #080D16 100%);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DriveFlo: mileage and tax tracker for drivers</title>
+  <meta name="description" content="Track drives, costs and income, see what to set aside for tax, and share a clean mileage log. For rideshare and delivery drivers in the US and Canada.">
+  <meta name="theme-color" content="#D3E2FB">
+  <link rel="canonical" href="https://drivefloapp.com/">
+  <meta property="og:title" content="DriveFlo: mileage and tax tracker for drivers">
+  <meta property="og:description" content="Track drives, costs and income, see what to set aside for tax, and share a clean mileage log. For rideshare and delivery drivers in the US and Canada.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://drivefloapp.com/">
+  <meta property="og:image" content="https://drivefloapp.com/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <link rel="preload" href="fonts/overpass-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
 </head>
-<body class="font-sans">
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="images/icon.png" alt="" width="40" height="40">DriveFlo</a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <a class="button small" href="download.html">Get the app</a>
+    </div>
+  </header>
 
-    <!-- Navigation -->
-    <nav class="fixed top-0 left-0 right-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
-            <a href="/" class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl overflow-hidden ring-1 ring-white/10">
-                    <img src="images/icon.png" alt="DriveFlo" class="w-full h-full object-cover scale-125">
-                </div>
-                <span class="text-lg font-bold tracking-tight">DriveFlo</span>
-            </a>
-            <div class="hidden md:flex items-center gap-8">
-                <a href="#features" class="text-sm text-white/60 hover:text-white transition-colors">Features</a>
-                <a href="#pricing" class="text-sm text-white/60 hover:text-white transition-colors">Pricing</a>
-                <a href="support.html" class="text-sm text-white/60 hover:text-white transition-colors">Support</a>
-                <a href="download.html" class="bg-primary hover:bg-blue-500 px-5 py-2 rounded-lg text-sm font-semibold transition-colors">Download</a>
-            </div>
-            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-white/5 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
-        </div>
-        <div id="mobile-menu" class="hidden md:hidden border-t border-white/5" style="background:rgba(8,13,22,0.98)">
-            <div class="px-6 py-5 flex flex-col gap-4">
-                <a href="#features" class="text-white/70 hover:text-white transition-colors text-sm">Features</a>
-                <a href="#pricing" class="text-white/70 hover:text-white transition-colors text-sm">Pricing</a>
-                <a href="support.html" class="text-white/70 hover:text-white transition-colors text-sm">Support</a>
-                <a href="download.html" class="bg-primary hover:bg-blue-500 px-5 py-2.5 rounded-lg font-semibold transition text-center text-sm">Download</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero -->
-    <section class="relative overflow-hidden pt-20 pb-10 px-4 md:pt-32 md:pb-20 md:px-6">
-        <!-- Background glows -->
-        <div class="hero-glow w-96 h-96 bg-blue-600/20 -top-20 -left-20 absolute"></div>
-        <div class="hero-glow w-64 h-64 bg-cyan-500/10 top-40 right-0 absolute"></div>
-
-        <div class="max-w-6xl mx-auto relative">
-            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-                <div class="fade-in">
-                    <!-- Badge -->
-                    <div class="badge mb-5">
-                        <svg class="w-3 h-3 fill-green-400" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-                        Now available on Google Play
-                    </div>
-
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight mb-4 md:mb-6">
-                        Every Mile.<br>
-                        <span class="gradient-text">Every Deduction.</span><br>
-                        Captured.
-                    </h1>
-                    <p class="text-base md:text-lg text-white/55 mb-6 md:mb-8 leading-relaxed max-w-md">
-                        The mileage and expense tracker built for rideshare drivers, couriers, and the self-employed — CRA and IRS-ready reports in one tap.
-                    </p>
-                    <div class="flex flex-row gap-3 items-center" id="download">
-                        <a href="https://play.google.com/store/apps/details?id=com.driverflow.app" target="_blank" class="inline-block hover:opacity-80 transition-opacity">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" class="h-11 md:h-14">
-                        </a>
-                        <div class="relative inline-block">
-                            <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on App Store" class="h-11 md:h-14 opacity-40">
-                            <span class="absolute -top-2 -right-2 bg-primary text-xs px-2 py-0.5 rounded-full font-semibold">Soon</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Phone mockup -->
-                <div class="fade-in delay-2 flex justify-center">
-                    <div class="relative">
-                        <!-- Glow behind phone -->
-                        <div class="absolute inset-0 bg-blue-600/25 rounded-3xl blur-3xl scale-90 translate-y-4"></div>
-                        <div class="relative bg-white/5 rounded-[2.5rem] p-3 md:p-4 ring-1 ring-white/10 mx-auto w-[58vw] max-w-[230px] md:max-w-xs">
-                            <div class="bg-dark rounded-[2rem] aspect-[917/2048] overflow-hidden relative" style="-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)">
-                                <div id="carousel-track" class="flex h-full" style="-webkit-transition:-webkit-transform 0.5s ease-in-out;transition:transform 0.5s ease-in-out;will-change:transform">
-                                    <div class="min-w-full h-full flex-shrink-0 overflow-hidden">
-                                        <img src="images/screenshot-1.jpeg" alt="DriveFlo App Screenshot 1" class="w-full h-full object-contain object-top">
-                                    </div>
-                                    <div class="min-w-full h-full flex-shrink-0 overflow-hidden">
-                                        <img src="images/screenshot-2.jpeg" alt="DriveFlo App Screenshot 2" class="w-full h-full object-contain object-top">
-                                    </div>
-                                    <div class="min-w-full h-full flex-shrink-0 overflow-hidden">
-                                        <img src="images/screenshot-3.jpeg" alt="DriveFlo App Screenshot 3" class="w-full h-full object-contain object-top">
-                                    </div>
-                                    <div class="min-w-full h-full flex-shrink-0 overflow-hidden">
-                                        <img src="images/screenshot-4.jpeg" alt="DriveFlo App Screenshot 4" class="w-full h-full object-contain object-top">
-                                    </div>
-                                    <div class="min-w-full h-full flex-shrink-0 overflow-hidden">
-                                        <img src="images/screenshot-5.jpeg" alt="DriveFlo App Screenshot 5" class="w-full h-full object-contain object-top">
-                                    </div>
-                                </div>
-                                <!-- Dots -->
-                                <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
-                                    <button class="carousel-dot w-4 h-2 rounded-full bg-primary transition-all cursor-pointer" data-index="0"></button>
-                                    <button class="carousel-dot w-2 h-2 rounded-full bg-white/40 transition-all cursor-pointer" data-index="1"></button>
-                                    <button class="carousel-dot w-2 h-2 rounded-full bg-white/40 transition-all cursor-pointer" data-index="2"></button>
-                                    <button class="carousel-dot w-2 h-2 rounded-full bg-white/40 transition-all cursor-pointer" data-index="3"></button>
-                                    <button class="carousel-dot w-2 h-2 rounded-full bg-white/40 transition-all cursor-pointer" data-index="4"></button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <main>
+    <section class="scene hero">
+      <div aria-hidden="true">
+      <div class="sun"></div>
+      <svg class="cloud" style="left:22%;bottom:46%" viewBox="0 0 54 22"><circle cx="11" cy="15" r="7"/><circle cx="24" cy="11" r="11"/><circle cx="38" cy="13" r="9"/><rect x="8" y="12" width="42" height="10" rx="5"/></svg>
+      <div class="hills"></div>
+      <div class="front"><div class="car">
+        <svg class="beam" viewBox="0 0 110 34"><defs><linearGradient id="beam"><stop stop-color="#FFE9A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient></defs><path d="M0 6L110 0V34L0 13Z" fill="url(#beam)"/></svg>
+        <svg class="body" viewBox="0 0 242 88"><g transform="translate(242 0) scale(-1 1)"><path d="M8 58C8 45 14 40 30 37L66 32C82 14 96 8 120 8H146C168 8 182 18 196 32L220 37C231 40 234 46 234 56V62C234 66 231 68 227 68H14C10 68 8 66 8 62Z" fill="var(--car)"/><path d="M80 32C91 20 102 15 117 15V32ZM125 15H145C160 15 171 21 182 32H125Z" fill="var(--glass)"/><path d="M10 46h14c0 5-4 7-8 7H9z" fill="#FFC93C"/><path d="M234 46h-9v9h9z" fill="#FF6B5E"/><path d="M126 41h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg>
+        <svg class="wheel" style="left:15.3%" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#10151D"/><circle cx="17" cy="17" r="9" fill="#C9D3E2"/><path d="M17 9v16M9 17h16" stroke="#6B778A" stroke-width="2.4"/></svg>
+        <svg class="wheel" style="left:69%" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#10151D"/><circle cx="17" cy="17" r="9" fill="#C9D3E2"/><path d="M17 9v16M9 17h16" stroke="#6B778A" stroke-width="2.4"/></svg>
+      </div></div>
+    </div>
+      <div class="wrap">
+        <div class="stand"><div class="sign"><div>
+          <h1>Every mile.<br>Every deduction.</h1>
+          <p>The mileage and tax app for rideshare and delivery drivers in the US and Canada.</p>
+          <div class="actions"><a class="button white" href="https://play.google.com/store/apps/details?id=com.driverflow.app"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.2v21.6L12.6 12z" fill="#4285F4"/><path d="M2 1.2L12.6 12l3.4-3.4z" fill="#34A853"/><path d="M2 22.8L12.6 12l3.4 3.4z" fill="#EA4335"/><path d="M16 8.6L12.6 12l3.4 3.4 5-2.7c.7-.4.7-1 0-1.4z" fill="#FBBC04"/></svg>Get it on Google Play</a><span>iPhone version coming soon</span></div>
+        </div></div></div>
+        <div class="phone"><img src="images/app-home.webp" alt="DriveFlo home screen with this month’s deductions, the last 7 days and today’s drives" width="720" height="1564"></div>
+      </div>
     </section>
 
-    <!-- Stats Strip -->
-    <section class="py-6 md:py-10 px-4 md:px-6 border-y border-white/5" style="background:rgba(15,26,46,0.5)">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
-                <div class="fade-in delay-1">
-                    <div class="stat-number gradient-text">$0</div>
-                    <div class="text-white/40 text-xs mt-1 font-medium uppercase tracking-wider">Free to Start</div>
-                </div>
-                <div class="fade-in delay-2">
-                    <div class="stat-number text-white">100%</div>
-                    <div class="text-white/40 text-xs mt-1 font-medium uppercase tracking-wider">Offline Ready</div>
-                </div>
-                <div class="fade-in delay-3">
-                    <div class="stat-number gradient-text">CRA</div>
-                    <div class="text-white/40 text-xs mt-1 font-medium uppercase tracking-wider">& IRS Compliant</div>
-                </div>
-                <div class="fade-in delay-4">
-                    <div class="stat-number text-white">7</div>
-                    <div class="text-white/40 text-xs mt-1 font-medium uppercase tracking-wider">Day Free Trial</div>
-                </div>
-            </div>
+    <section id="features">
+      <div class="wrap">
+        <div class="head"><h2>From first mile to tax return</h2></div>
+        <div class="views">
+        <article class="tile view">
+          <h3>Drives, sorted by day</h3>
+          <p>Press Start when you set off and End when you arrive. Costs and income sit next to them.</p>
+          <div class="phone"><img src="images/app-activity.webp" alt="Activity screen with today’s drives and a fuel cost" width="720" height="1564" loading="lazy"></div>
+        </article>
+        <article class="tile view">
+          <h3>Earnings from a file</h3>
+          <p>Pick a statement from Uber, Lyft or DoorDash. Check the weeks we read, then add them.</p>
+          <div class="phone"><img src="images/app-import.webp" alt="Import screen with weekly Uber earnings and app fees" width="720" height="1564" loading="lazy"></div>
+        </article>
+        <article class="tile view">
+          <h3>Know your next payment</h3>
+          <p>See your profit and what to set aside from each payout, before the quarter ends.</p>
+          <div class="phone"><img src="images/app-taxes.webp" alt="Taxes screen with the next quarterly payment, income, deductions and profit" width="720" height="1564" loading="lazy"></div>
+        </article>
+        <article class="tile view">
+          <h3>Ready if they ask</h3>
+          <p>The audit score shows how complete your records are, and what to fix.</p>
+          <div class="phone"><img src="images/app-audit.webp" alt="Audit score screen with a score of 100 and five checks" width="720" height="1564" loading="lazy"></div>
+        </article>
         </div>
+        <div class="more">
+          <div class="tile"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3.6l2-5.4h12l2 5.4V16zM4 12.5h16M6 16v2.2M18 16v2.2"/></svg></span><span><b>Automatic drives</b><span>Records without a tap</span></span></div>
+          <div class="tile"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3.5l1.6-2.5h5.8l1.6 2.5H20v10.5H4zM8.8 13.5a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0"/></svg></span><span><b>Odometer photos</b><span>Proof for start and end</span></span></div>
+          <div class="tile"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M11 12.5l8-8M16 7.5l2.5 2.5"/></svg></span><span><b>Several cars</b><span>Each with its own log</span></span></div>
+          <div class="tile"><span class="badge cost"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9.5 8.5h5M9.5 12.5h5"/></svg></span><span><b>Receipt scanning</b><span>AI fills in the amount</span></span></div>
+          <div class="tile"><span class="badge cost"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6zM9 12h6M9 16h6"/></svg></span><span><b>PDF and spreadsheet</b><span>For you or your accountant</span></span></div>
+          <div class="tile"><span class="badge income"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.2a3.8 3.8 0 0 0 .6-7.5 5.8 5.8 0 0 0-11.2-1.2A4.4 4.4 0 0 0 7 18.5z"/></svg></span><span><b>Works offline</b><span>Syncs when you’re back</span></span></div>
+        </div>
+      </div>
     </section>
 
-    <!-- Features — Bento Grid -->
-    <section id="features" class="py-12 md:py-24 px-4 md:px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="mb-10 md:mb-16 fade-in">
-                <div class="section-label">Features</div>
-                <h2 class="text-2xl md:text-4xl font-black tracking-tight mb-3">Built for how you actually drive</h2>
-                <p class="text-white/50 text-sm md:text-base max-w-lg">
-                    Every feature is designed for rideshare and delivery drivers who need accurate records, not guesswork.
-                </p>
-            </div>
-
-            <!-- Bento Grid -->
-            <div class="grid grid-cols-2 gap-3 md:gap-4">
-
-                <!-- Card 1: Smart Business Ratio — full width with donut chart -->
-                <div class="col-span-2 premium-card rounded-2xl p-5 md:p-8 fade-in delay-1 overflow-hidden relative">
-                    <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600/5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-                    <div class="flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
-                        <!-- Left: text -->
-                        <div class="flex-1">
-                            <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-3 py-1 mb-4">
-                                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                                <span class="text-xs font-semibold text-primary">Auto-calculated</span>
-                            </div>
-                            <h3 class="text-lg md:text-2xl font-black mb-2">Smart Business Ratio</h3>
-                            <p class="text-white/50 text-sm leading-relaxed mb-5">Automatically calculates your business-use percentage from real driving patterns — so you claim exactly what you're owed at tax time.</p>
-                            <div class="flex gap-4">
-                                <div>
-                                    <div class="text-xl md:text-2xl font-black gradient-text">78%</div>
-                                    <div class="text-white/35 text-xs mt-0.5">Business trips</div>
-                                </div>
-                                <div class="w-px bg-white/10"></div>
-                                <div>
-                                    <div class="text-xl md:text-2xl font-black text-white/40">22%</div>
-                                    <div class="text-white/35 text-xs mt-0.5">Personal trips</div>
-                                </div>
-                                <div class="w-px bg-white/10"></div>
-                                <div>
-                                    <div class="text-xl md:text-2xl font-black text-white">151 mi</div>
-                                    <div class="text-white/35 text-xs mt-0.5">This month</div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Right: Donut chart -->
-                        <div class="flex-shrink-0 flex flex-col items-center gap-3">
-                            <div class="relative">
-                                <svg width="110" height="110" viewBox="0 0 110 110">
-                                    <!-- Background ring -->
-                                    <circle cx="55" cy="55" r="42" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="12"/>
-                                    <!-- Business (78%) — blue, starts from top (-90°) -->
-                                    <circle cx="55" cy="55" r="42" fill="none"
-                                        stroke="url(#donutGrad)" stroke-width="12"
-                                        stroke-dasharray="205.8 263.9"
-                                        stroke-dashoffset="65.97"
-                                        stroke-linecap="round"
-                                        transform="rotate(-90 55 55)"/>
-                                    <!-- Personal (22%) — subtle -->
-                                    <circle cx="55" cy="55" r="42" fill="none"
-                                        stroke="rgba(255,255,255,0.12)" stroke-width="12"
-                                        stroke-dasharray="58.1 411.6"
-                                        stroke-dashoffset="-205.8"
-                                        stroke-linecap="round"
-                                        transform="rotate(-90 55 55)"/>
-                                    <defs>
-                                        <linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                            <stop offset="0%" style="stop-color:#3B82F6"/>
-                                            <stop offset="100%" style="stop-color:#06B6D4"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <!-- Center label -->
-                                    <text x="55" y="50" text-anchor="middle" fill="#60A5FA" font-size="18" font-weight="900" font-family="Plus Jakarta Sans">78%</text>
-                                    <text x="55" y="64" text-anchor="middle" fill="rgba(255,255,255,0.35)" font-size="9" font-family="Plus Jakarta Sans">business</text>
-                                </svg>
-                            </div>
-                            <!-- Legend -->
-                            <div class="flex gap-4 text-xs">
-                                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span><span class="text-white/50">Business</span></div>
-                                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-white/15"></span><span class="text-white/50">Personal</span></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: Receipt Scanning — half with mini receipt UI -->
-                <div class="premium-card rounded-2xl p-4 md:p-6 fade-in delay-2 overflow-hidden">
-                    <div class="mb-3">
-                        <div class="w-7 h-7 bg-green-500/15 rounded-xl flex items-center justify-center mb-2">
-                            <svg class="w-3.5 h-3.5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xs font-bold leading-tight">Receipt Scanning</h3>
-                    </div>
-                    <!-- Mini receipt visual -->
-                    <div class="bg-white/4 border border-white/8 rounded-xl p-2.5 mb-3 text-[10px] space-y-1.5">
-                        <div class="flex justify-between text-white/60"><span class="font-semibold">Shell Gas Station</span></div>
-                        <div class="flex justify-between"><span class="text-white/40">Fuel</span><span class="text-green-400 font-semibold">$58.40</span></div>
-                        <div class="flex justify-between text-white/30"><span>Feb 19</span><span>100% biz</span></div>
-                        <div class="mt-1.5 pt-1.5 border-t border-white/8 flex items-center gap-1">
-                            <svg class="w-2.5 h-2.5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-                            <span class="text-green-400 font-semibold">Auto-extracted</span>
-                        </div>
-                    </div>
-                    <p class="text-white/35 text-xs">Snap a photo — AI reads the details. No typing.</p>
-                </div>
-
-                <!-- Card 3: Works Offline — half with connection visual -->
-                <div class="premium-card rounded-2xl p-4 md:p-6 fade-in delay-3 overflow-hidden">
-                    <div class="mb-3">
-                        <div class="w-7 h-7 bg-cyan-500/15 rounded-xl flex items-center justify-center mb-2">
-                            <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.143 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xs font-bold leading-tight">Works Offline</h3>
-                    </div>
-                    <!-- Connection flow — 2 steps fit the narrow column -->
-                    <div class="flex items-center gap-1.5 mb-3">
-                        <div class="flex-1 bg-white/5 border border-white/8 rounded-lg py-2 px-1 text-center">
-                            <div class="text-base mb-0.5">📵</div>
-                            <div class="text-white/40 text-[10px] leading-tight">No<br>signal</div>
-                        </div>
-                        <svg class="w-3 h-3 text-white/20 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        <div class="flex-1 bg-primary/10 border border-primary/20 rounded-lg py-2 px-1 text-center">
-                            <div class="text-base mb-0.5">☁️</div>
-                            <div class="text-primary text-[10px] font-semibold leading-tight">Auto<br>synced</div>
-                        </div>
-                    </div>
-                    <p class="text-white/35 text-xs">Log trips anywhere. Syncs automatically when back online.</p>
-                </div>
-
-                <!-- Card 4: Tax-Ready Reports — full width with report preview -->
-                <div class="col-span-2 premium-card rounded-2xl p-5 md:p-8 fade-in delay-1 overflow-hidden relative">
-                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-purple-600/5 rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
-                    <div class="flex flex-col md:flex-row gap-6 md:gap-10">
-                        <!-- Left: text + badges -->
-                        <div class="flex-1">
-                            <div class="w-9 h-9 bg-purple-500/15 rounded-xl flex items-center justify-center mb-3">
-                                <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                </svg>
-                            </div>
-                            <h3 class="text-lg md:text-2xl font-black mb-2">Tax-Ready Reports</h3>
-                            <p class="text-white/50 text-sm leading-relaxed mb-5">One tap generates a complete tax summary — formatted exactly how your accountant and the CRA or IRS expects it.</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs font-semibold"><svg class="w-3 h-3 text-red-400" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/></svg>PDF</span>
-                                <span class="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs font-semibold"><svg class="w-3 h-3 text-green-400" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/></svg>CSV</span>
-                                <span class="flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 rounded-lg px-3 py-1.5 text-xs font-semibold text-blue-400">🇨🇦 CRA Ready</span>
-                                <span class="flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 rounded-lg px-3 py-1.5 text-xs font-semibold text-blue-400">🇺🇸 IRS Ready</span>
-                            </div>
-                        </div>
-                        <!-- Right: mini report preview -->
-                        <div class="flex-shrink-0 w-full md:w-64">
-                            <div class="bg-white/4 border border-white/8 rounded-xl overflow-hidden text-xs">
-                                <div class="bg-white/5 px-3 py-2 flex items-center justify-between border-b border-white/8">
-                                    <span class="font-bold text-white text-sm">Tax Summary</span>
-                                    <span class="text-white/30">2026</span>
-                                </div>
-                                <div class="p-3 space-y-2.5">
-                                    <div class="flex justify-between items-center">
-                                        <span class="text-white/50 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-400"></span>Mileage deduction</span>
-                                        <span class="font-bold text-white">$101</span>
-                                    </div>
-                                    <div class="flex justify-between items-center">
-                                        <span class="text-white/50 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-orange-400"></span>Expense deduction</span>
-                                        <span class="font-bold text-white">$65</span>
-                                    </div>
-                                    <div class="flex justify-between items-center">
-                                        <span class="text-white/50 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-400"></span>Business use %</span>
-                                        <span class="font-bold text-white">78%</span>
-                                    </div>
-                                    <div class="border-t border-white/8 pt-2.5 flex justify-between items-center">
-                                        <span class="font-bold text-white">Total deductions</span>
-                                        <span class="font-black text-green-400 text-sm">$166</span>
-                                    </div>
-                                </div>
-                                <div class="bg-green-500/10 border-t border-green-500/20 px-3 py-2 flex items-center gap-2">
-                                    <svg class="w-3 h-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-                                    <span class="text-green-400 font-semibold text-xs">CRA & IRS Compliant</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 5: Expense Tracking — half with category bars -->
-                <div class="premium-card rounded-2xl p-4 md:p-6 fade-in delay-2 overflow-hidden">
-                    <div class="mb-3">
-                        <div class="w-7 h-7 bg-orange-500/15 rounded-xl flex items-center justify-center mb-2">
-                            <svg class="w-3.5 h-3.5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xs font-bold leading-tight">Expense Tracking</h3>
-                    </div>
-                    <!-- Category bars -->
-                    <div class="space-y-2 mb-3">
-                        <div>
-                            <div class="flex justify-between text-xs mb-1"><span class="text-white/50">⛽ Fuel</span><span class="text-white font-semibold">$480</span></div>
-                            <div class="h-1.5 bg-white/8 rounded-full overflow-hidden"><div class="h-full bg-orange-400 rounded-full" style="width:75%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-xs mb-1"><span class="text-white/50">🛡️ Insurance</span><span class="text-white font-semibold">$240</span></div>
-                            <div class="h-1.5 bg-white/8 rounded-full overflow-hidden"><div class="h-full bg-blue-400 rounded-full" style="width:45%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-xs mb-1"><span class="text-white/50">🔧 Maintenance</span><span class="text-white font-semibold">$120</span></div>
-                            <div class="h-1.5 bg-white/8 rounded-full overflow-hidden"><div class="h-full bg-purple-400 rounded-full" style="width:22%"></div></div>
-                        </div>
-                    </div>
-                    <div class="text-white/35 text-xs">Fuel, insurance, maintenance, tolls — all categorized.</div>
-                </div>
-
-                <!-- Card 6: Secure & Private — half with encryption visual -->
-                <div class="premium-card rounded-2xl p-4 md:p-6 fade-in delay-3 overflow-hidden relative">
-                    <div class="mb-3">
-                        <div class="w-7 h-7 bg-pink-500/15 rounded-xl flex items-center justify-center mb-2">
-                            <svg class="w-3.5 h-3.5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xs font-bold leading-tight">Secure &amp; Private</h3>
-                    </div>
-                    <div class="space-y-1.5 mb-3">
-                        <div class="flex items-center gap-1.5 bg-white/4 border border-white/8 rounded-lg px-2 py-1.5">
-                            <svg class="w-2.5 h-2.5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-                            <span class="text-white/60 text-[10px]">AES-256 encryption</span>
-                        </div>
-                        <div class="flex items-center gap-1.5 bg-white/4 border border-white/8 rounded-lg px-2 py-1.5">
-                            <svg class="w-2.5 h-2.5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-                            <span class="text-white/60 text-[10px]">Data never sold</span>
-                        </div>
-                        <div class="flex items-center gap-1.5 bg-white/4 border border-white/8 rounded-lg px-2 py-1.5">
-                            <svg class="w-2.5 h-2.5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-                            <span class="text-white/60 text-[10px]">No GPS tracking</span>
-                        </div>
-                    </div>
-                    <div class="text-white/35 text-xs">Your financial data is yours alone.</div>
-                </div>
-
-            </div>
+    <section id="pricing" class="prices">
+      <div class="wrap">
+        <div class="head">
+          <h2>Free to track. Pro for tax time.</h2>
+          <div class="choices">
+            <div class="choice" role="group" aria-label="Country"><button type="button" data-country="US" aria-pressed="true">US</button><button type="button" data-country="CA" aria-pressed="false">Canada</button></div>
+            <div class="choice" role="group" aria-label="Paid"><button type="button" data-period="year" aria-pressed="true">Yearly</button><button type="button" data-period="month" aria-pressed="false">Monthly</button></div>
+          </div>
         </div>
+        <div class="plans">
+          <div class="tile plan">
+            <h3>Free</h3>
+            <p class="price">$0</p>
+            <p class="note">No card needed</p>
+            <ul>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Unlimited drives, costs and income</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Automatic drives</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Receipt scanning</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Earnings import</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Deduction and profit totals</li>
+            </ul>
+            <a class="button soft wide" href="download.html">Start free</a>
+          </div>
+          <div class="sign plan"><div>
+            <h3>Pro</h3>
+            <p class="price"><span id="price">$44.99</span><small id="per">USD a year</small></p>
+            <p class="note" id="note">7 days free. That’s $3.75 a month</p>
+            <ul>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Everything in Free</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Mileage log and expenses as PDF or spreadsheet</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>All receipts in one PDF</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Quarterly tax estimates</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Audit score with tips</li>
+            </ul>
+            <a class="button white wide" href="download.html" id="try">Try 7 days free</a>
+          </div></div>
+        </div>
+      </div>
     </section>
 
-    <!-- How it Works -->
-    <section class="py-12 md:py-20 px-4 md:px-6 border-t border-white/5" style="background:rgba(15,26,46,0.4)">
-        <div class="max-w-6xl mx-auto">
-            <div class="mb-10 fade-in">
-                <div class="section-label">How it Works</div>
-                <h2 class="text-2xl md:text-4xl font-black tracking-tight">Three steps. Done.</h2>
-            </div>
-            <div class="grid md:grid-cols-3 gap-4 md:gap-6">
-                <div class="flex gap-4 items-start fade-in delay-1">
-                    <div class="step-num text-white font-black">1</div>
-                    <div>
-                        <h3 class="font-bold mb-1 text-sm md:text-base">Log your trip</h3>
-                        <p class="text-white/40 text-xs md:text-sm leading-relaxed">Enter start/end odometer or distance. Takes 10 seconds.</p>
-                    </div>
-                </div>
-                <div class="flex gap-4 items-start fade-in delay-2">
-                    <div class="step-num text-white font-black">2</div>
-                    <div>
-                        <h3 class="font-bold mb-1 text-sm md:text-base">Track your expenses</h3>
-                        <p class="text-white/40 text-xs md:text-sm leading-relaxed">Snap receipts, add fuel costs, maintenance — DriveFlo categorizes everything.</p>
-                    </div>
-                </div>
-                <div class="flex gap-4 items-start fade-in delay-3">
-                    <div class="step-num text-white font-black">3</div>
-                    <div>
-                        <h3 class="font-bold mb-1 text-sm md:text-base">Export at tax time</h3>
-                        <p class="text-white/40 text-xs md:text-sm leading-relaxed">One tap. PDF and CSV report ready to hand to your accountant.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="scene end night">
+      <div aria-hidden="true">
+      <div class="sun"></div>
+      <svg class="cloud" style="left:30%;bottom:60%" viewBox="0 0 54 22"><circle cx="11" cy="15" r="7"/><circle cx="24" cy="11" r="11"/><circle cx="38" cy="13" r="9"/><rect x="8" y="12" width="42" height="10" rx="5"/></svg>
+      <div class="hills"></div>
+      <div class="front"><div class="car">
+        <svg class="beam" viewBox="0 0 110 34"><defs><linearGradient id="beam2"><stop stop-color="#FFE9A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient></defs><path d="M0 6L110 0V34L0 13Z" fill="url(#beam2)"/></svg>
+        <svg class="body" viewBox="0 0 242 88"><g transform="translate(242 0) scale(-1 1)"><path d="M8 58C8 45 14 40 30 37L66 32C82 14 96 8 120 8H146C168 8 182 18 196 32L220 37C231 40 234 46 234 56V62C234 66 231 68 227 68H14C10 68 8 66 8 62Z" fill="var(--car)"/><path d="M80 32C91 20 102 15 117 15V32ZM125 15H145C160 15 171 21 182 32H125Z" fill="var(--glass)"/><path d="M10 46h14c0 5-4 7-8 7H9z" fill="#FFC93C"/><path d="M234 46h-9v9h9z" fill="#FF6B5E"/><path d="M126 41h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg>
+        <svg class="wheel" style="left:15.3%" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#10151D"/><circle cx="17" cy="17" r="9" fill="#C9D3E2"/><path d="M17 9v16M9 17h16" stroke="#6B778A" stroke-width="2.4"/></svg>
+        <svg class="wheel" style="left:69%" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#10151D"/><circle cx="17" cy="17" r="9" fill="#C9D3E2"/><path d="M17 9v16M9 17h16" stroke="#6B778A" stroke-width="2.4"/></svg>
+      </div></div>
+    </div>
+      <div class="wrap">
+        <div class="stand"><div class="sign"><div>
+          <h2>Your next drive counts.</h2>
+          <div class="actions"><a class="button white" href="https://play.google.com/store/apps/details?id=com.driverflow.app"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.2v21.6L12.6 12z" fill="#4285F4"/><path d="M2 1.2L12.6 12l3.4-3.4z" fill="#34A853"/><path d="M2 22.8L12.6 12l3.4 3.4z" fill="#EA4335"/><path d="M16 8.6L12.6 12l3.4 3.4 5-2.7c.7-.4.7-1 0-1.4z" fill="#FBBC04"/></svg>Get it on Google Play</a></div>
+        </div></div></div>
+        <div class="phone"><img src="images/app-night.webp" alt="DriveFlo home screen in its night colours" width="720" height="1564" loading="lazy"></div>
+      </div>
     </section>
+  </main>
 
-    <!-- Testimonials -->
-    <section class="py-10 md:py-16 px-4 md:px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="mb-8 fade-in">
-                <div class="section-label">Testimonials</div>
-                <h2 class="text-2xl md:text-3xl font-black tracking-tight">Drivers love it</h2>
-            </div>
-            <!-- Slider: swipeable on mobile, grid on desktop -->
-            <div class="relative">
-                <div id="testimonial-track" class="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible pb-4 md:pb-0" style="-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none">
-
-                    <!-- Testimonial 1 -->
-                    <div class="quote-card rounded-2xl p-5 flex-shrink-0 w-[82vw] md:w-auto fade-in delay-1" style="scroll-snap-align:start">
-                        <div class="text-yellow-400 text-sm mb-3">★★★★★</div>
-                        <p class="text-white/70 text-sm leading-relaxed mb-5 italic">
-                            "Finally an app that makes sense for drivers. I used to dread tax season — now I just hit export and I'm done. The business-use ratio alone saved me hours."
-                        </p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-xs font-bold flex-shrink-0">M</div>
-                            <div>
-                                <div class="text-sm font-semibold">Marcus T.</div>
-                                <div class="text-white/35 text-xs">Uber & DoorDash · Toronto, ON</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Testimonial 2 -->
-                    <div class="quote-card rounded-2xl p-5 flex-shrink-0 w-[82vw] md:w-auto fade-in delay-2" style="scroll-snap-align:start">
-                        <div class="text-yellow-400 text-sm mb-3">★★★★★</div>
-                        <p class="text-white/70 text-sm leading-relaxed mb-5 italic">
-                            "I drive for Lyft and Instacart full time. Before DriveFlo I was keeping a spreadsheet — what a nightmare. Now everything's tracked automatically and my accountant is happy."
-                        </p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-400 flex items-center justify-center text-xs font-bold flex-shrink-0">J</div>
-                            <div>
-                                <div class="text-sm font-semibold">Jessica R.</div>
-                                <div class="text-white/35 text-xs">Lyft & Instacart · Atlanta, GA</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Testimonial 3 -->
-                    <div class="quote-card rounded-2xl p-5 flex-shrink-0 w-[82vw] md:w-auto fade-in delay-3" style="scroll-snap-align:start">
-                        <div class="text-yellow-400 text-sm mb-3">★★★★★</div>
-                        <p class="text-white/70 text-sm leading-relaxed mb-5 italic">
-                            "As a freelance contractor I drive constantly for site visits. DriveFlo makes CRA compliance straightforward — the PDF report is exactly what my accountant asks for every year."
-                        </p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-orange-500 to-yellow-400 flex items-center justify-center text-xs font-bold flex-shrink-0">R</div>
-                            <div>
-                                <div class="text-sm font-semibold">Raj P.</div>
-                                <div class="text-white/35 text-xs">Freelance Contractor · Vancouver, BC</div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-                <!-- Scroll dots (mobile only) -->
-                <div class="flex justify-center gap-1.5 mt-4 md:hidden" id="testimonial-dots">
-                    <span class="t-dot w-4 h-1.5 rounded-full bg-primary transition-all"></span>
-                    <span class="t-dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all"></span>
-                    <span class="t-dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all"></span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing -->
-    <section id="pricing" class="py-12 md:py-20 px-4 md:px-6 border-t border-white/5" style="background:rgba(15,26,46,0.4)">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-8 md:mb-12 fade-in">
-                <div class="section-label mx-auto" style="justify-content:center">Pricing</div>
-                <h2 class="text-2xl md:text-4xl font-black tracking-tight mb-3">Simple. Fair. Worth it.</h2>
-                <p class="text-white/45 text-sm md:text-base mb-6">Start free. Upgrade when you're ready.</p>
-                <div class="inline-flex items-center bg-white/5 rounded-full p-1 border border-white/10">
-                    <button id="monthly-tab" class="px-5 md:px-6 py-2 rounded-full text-sm font-semibold transition-all bg-primary text-white">Monthly</button>
-                    <button id="annual-tab" class="px-5 md:px-6 py-2 rounded-full text-sm font-semibold transition-all text-white/50 hover:text-white">Annual <span class="text-green-400 ml-1">Save 25%</span></button>
-                </div>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-4 md:gap-6 max-w-5xl mx-auto">
-                <!-- Free -->
-                <div class="premium-card rounded-2xl p-5 md:p-8 fade-in delay-1 order-2 md:order-1">
-                    <div class="text-sm font-semibold text-white/50 mb-1">Free</div>
-                    <div class="text-3xl md:text-4xl font-black mb-1">$0<span class="text-base font-normal text-white/40">/forever</span></div>
-                    <div class="text-xs text-white/30 mb-5 h-4">No credit card required</div>
-                    <ul class="space-y-3 mb-6 text-sm">
-                        <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-white/60">Basic mileage logging</span></li>
-                        <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-white/60">Expense tracking</span></li>
-                        <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-white/60">Offline mode</span></li>
-                        <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white/15 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span class="text-white/25">Tax reports</span></li>
-                        <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white/15 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span class="text-white/25">Receipt scanning</span></li>
-                        <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white/15 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span class="text-white/25">Cloud backup</span></li>
-                    </ul>
-                    <a href="#download" class="block w-full py-2.5 text-center border border-white/10 rounded-xl hover:bg-white/5 transition text-sm font-semibold text-white/60">Get Started Free</a>
-                </div>
-
-                <!-- Pro -->
-                <div class="pro-card rounded-2xl p-5 md:p-8 relative fade-in delay-2 md:scale-105 order-1 md:order-2">
-                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary px-4 py-1 rounded-full text-xs font-bold whitespace-nowrap tracking-wide">✦ MOST POPULAR</div>
-                    <div class="text-sm font-semibold text-primary mb-1">Pro</div>
-                    <div class="text-3xl md:text-4xl font-black mb-1">
-                        <span id="pro-price-value">$4.99</span><span class="text-base font-normal text-white/40" id="pro-price-period">/month</span>
-                    </div>
-                    <div class="text-xs mb-5 h-4" id="pro-savings"><span class="text-white/35">Billed monthly</span></div>
-                    <ul class="space-y-3 mb-6 text-sm">
-                        <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-white/70">Everything in Free</span></li>
-                        <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-white/70">Smart business ratio</span></li>
-                        <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-white/70">Tax-ready PDF & CSV</span></li>
-                        <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-white/70">Unlimited receipts</span></li>
-                        <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-white/70">Audit protection score</span></li>
-                        <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-white/70">Priority support</span></li>
-                    </ul>
-                    <a href="#download" class="block w-full py-2.5 text-center bg-primary hover:bg-blue-500 rounded-xl transition text-sm font-bold">Start 7-Day Free Trial →</a>
-                </div>
-
-                <!-- Why Go Pro — desktop only -->
-                <div class="premium-card rounded-2xl p-5 md:p-8 fade-in delay-3 order-3 hidden md:block">
-                    <div class="text-sm font-semibold text-white/50 mb-2">Why Go Pro?</div>
-                    <div class="text-xl font-black mb-5">Worth every dollar</div>
-                    <div class="space-y-5">
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 bg-green-500/15 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            </div>
-                            <div><div class="text-sm font-semibold">Tax-Ready Reports</div><div class="text-xs text-white/35 mt-0.5">CRA & IRS compliant exports</div></div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 bg-blue-500/15 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                            </div>
-                            <div><div class="text-sm font-semibold">Audit Protection</div><div class="text-xs text-white/35 mt-0.5">Documentation that holds up</div></div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 bg-purple-500/15 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            </div>
-                            <div><div class="text-sm font-semibold">Receipt Scanning</div><div class="text-xs text-white/35 mt-0.5">Never lose a receipt again</div></div>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-5 border-t border-white/8 text-center">
-                        <div class="text-xs text-white/30 mb-1">Annual savings</div>
-                        <div class="text-xl font-black text-green-400" id="annual-savings">Save $14.89/year</div>
-                    </div>
-                </div>
-            </div>
-            <p class="text-center text-white/25 text-xs mt-6" id="pricing-note">
-                <span id="country-flag"></span> Prices shown in <span id="currency-name">USD</span>
-            </p>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-bg py-14 md:py-24 px-4 md:px-6 border-t border-white/5">
-        <div class="max-w-2xl mx-auto text-center fade-in">
-            <div class="section-label mx-auto mb-4" style="justify-content:center">Get Started</div>
-            <h2 class="text-2xl md:text-4xl font-black tracking-tight mb-3">Stop leaving money<br>on the table.</h2>
-            <p class="text-white/45 text-sm md:text-base mb-8">Download DriveFlo and start tracking in under 2 minutes. First 7 days Pro — free.</p>
-            <div class="flex flex-row gap-3 justify-center items-center">
-                <a href="https://play.google.com/store/apps/details?id=com.driverflow.app" target="_blank" class="inline-block hover:opacity-80 transition-opacity">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" class="h-11 md:h-14">
-                </a>
-                <div class="relative inline-block">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on App Store" class="h-11 md:h-14 opacity-40">
-                    <span class="absolute -top-2 -right-2 bg-primary text-xs px-2 py-0.5 rounded-full font-semibold">Soon</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-white/5 py-8 md:py-12 px-4 md:px-6" style="background:#060B13">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid grid-cols-3 md:grid-cols-4 gap-4 md:gap-8 mb-6 md:mb-8">
-                <div class="col-span-3 md:col-span-1 mb-2 md:mb-0">
-                    <div class="flex items-center gap-2 mb-3">
-                        <div class="w-8 h-8 rounded-lg overflow-hidden ring-1 ring-white/10">
-                            <img src="images/icon.png" alt="DriveFlo" class="w-full h-full object-cover scale-125">
-                        </div>
-                        <span class="font-bold tracking-tight">DriveFlo</span>
-                    </div>
-                    <p class="text-white/30 text-xs leading-relaxed">Smart mileage tracking for tax-savvy drivers in 🇨🇦 & 🇺🇸</p>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-3 text-xs uppercase tracking-wider text-white/40">Product</h4>
-                    <ul class="space-y-2 text-white/45 text-sm">
-                        <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
-                        <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
-                        <li><a href="download.html" class="hover:text-white transition-colors">Download</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-3 text-xs uppercase tracking-wider text-white/40">Support</h4>
-                    <ul class="space-y-2 text-white/45 text-sm">
-                        <li><a href="support.html" class="hover:text-white transition-colors">FAQ</a></li>
-                        <li><a href="mailto:support@drivefloapp.com" class="hover:text-white transition-colors">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-3 text-xs uppercase tracking-wider text-white/40">Legal</h4>
-                    <ul class="space-y-2 text-white/45 text-sm">
-                        <li><a href="privacy.html" class="hover:text-white transition-colors">Privacy</a></li>
-                        <li><a href="terms.html" class="hover:text-white transition-colors">Terms</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="border-t border-white/5 pt-6 flex flex-col md:flex-row justify-between items-center gap-2">
-                <p class="text-white/20 text-xs">&copy; 2026 DriveFlo. All rights reserved.</p>
-                <p class="text-white/20 text-xs">Made with ❤️ for drivers</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile menu
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
-
-        // Fade-in on scroll
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.style.animationPlayState = 'running'; });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-in').forEach(el => {
-            el.style.animationPlayState = 'paused';
-            observer.observe(el);
-        });
-
-        // Geolocation-based pricing — all regions display USD base price
-        // (Google Play / RevenueCat handle the actual local-currency conversion at checkout)
-        const pricingData = {
-            CA: { monthly: '6.99', monthlyFull: '83.88', yearly: '60.99', currency: 'CAD', symbol: '$', flag: '🇨🇦' },
-            US: { monthly: '4.99', monthlyFull: '59.88', yearly: '44.99', currency: 'USD', symbol: '$', flag: '🇺🇸' },
-            default: { monthly: '4.99', monthlyFull: '59.88', yearly: '44.99', currency: 'USD', symbol: '$', flag: '🌎' }
-        };
-        let currentPricing = pricingData.default;
-        let isAnnual = false;
-
-        function updatePricingDisplay() {
-            const symbol = currentPricing.symbol;
-            const savings = (parseFloat(currentPricing.monthlyFull) - parseFloat(currentPricing.yearly)).toFixed(2);
-            document.getElementById('pro-price-value').textContent = `${symbol}${isAnnual ? currentPricing.yearly : currentPricing.monthly}`;
-            document.getElementById('pro-price-period').textContent = isAnnual ? '/year' : '/month';
-            document.getElementById('pro-savings').innerHTML = isAnnual
-                ? `<span class="text-green-400 font-semibold">Save ${symbol}${savings} vs monthly</span>`
-                : `<span class="text-white/35">Billed monthly</span>`;
-            document.getElementById('annual-savings').textContent = `Save ${symbol}${savings}/${currentPricing.currency}`;
-            document.getElementById('currency-name').textContent = currentPricing.currency;
-            document.getElementById('country-flag').textContent = currentPricing.flag + ' ';
-        }
-
-        const monthlyTab = document.getElementById('monthly-tab');
-        const annualTab = document.getElementById('annual-tab');
-        monthlyTab.addEventListener('click', () => {
-            isAnnual = false;
-            monthlyTab.classList.add('bg-primary', 'text-white'); monthlyTab.classList.remove('text-white/50');
-            annualTab.classList.remove('bg-primary', 'text-white'); annualTab.classList.add('text-white/50');
-            updatePricingDisplay();
-        });
-        annualTab.addEventListener('click', () => {
-            isAnnual = true;
-            annualTab.classList.add('bg-primary', 'text-white'); annualTab.classList.remove('text-white/50');
-            monthlyTab.classList.remove('bg-primary', 'text-white'); monthlyTab.classList.add('text-white/50');
-            updatePricingDisplay();
-        });
-
-        async function detectLocationAndUpdatePricing() {
-            try {
-                const res = await fetch('https://ipapi.co/json/');
-                const data = await res.json();
-                currentPricing = pricingData[data.country_code] || pricingData.default;
-                updatePricingDisplay();
-            } catch {
-                updatePricingDisplay();
-            }
-        }
-        detectLocationAndUpdatePricing();
-
-        // Screenshot carousel — pixel-based for Safari compatibility
-        const track = document.getElementById('carousel-track');
-        const dots = document.querySelectorAll('.carousel-dot');
-        const total = dots.length;
-        let current = 0;
-        let autoplay;
-        let slideWidth = 0;
-
-        function updateSlideWidths() {
-            slideWidth = track.parentElement.offsetWidth;
-            Array.from(track.children).forEach(slide => {
-                slide.style.width = slideWidth + 'px';
-                slide.style.minWidth = slideWidth + 'px';
-                slide.style.flexShrink = '0';
-            });
-        }
-
-        function goTo(index) {
-            current = (index + total) % total;
-            var offset = -current * slideWidth;
-            track.style.webkitTransform = 'translateX(' + offset + 'px)';
-            track.style.transform = 'translateX(' + offset + 'px)';
-            dots.forEach(function(d, i) {
-                d.classList.toggle('bg-primary', i === current);
-                d.classList.toggle('w-4', i === current);
-                d.classList.toggle('bg-white/40', i !== current);
-                d.classList.toggle('w-2', i !== current);
-            });
-        }
-
-        function startAutoplay() {
-            autoplay = setInterval(function() { goTo(current + 1); }, 3000);
-        }
-
-        dots.forEach(function(dot) {
-            dot.addEventListener('click', function() {
-                clearInterval(autoplay);
-                goTo(parseInt(dot.dataset.index));
-                startAutoplay();
-            });
-        });
-
-        var touchStartX = 0;
-        track.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; }, { passive: true });
-        track.addEventListener('touchend', function(e) {
-            var diff = touchStartX - e.changedTouches[0].clientX;
-            if (Math.abs(diff) > 30) { clearInterval(autoplay); goTo(current + (diff > 0 ? 1 : -1)); startAutoplay(); }
-        }, { passive: true });
-
-        // Init — wait for layout before measuring
-        window.addEventListener('resize', function() { updateSlideWidths(); goTo(current); });
-        updateSlideWidths();
-        goTo(0);
-        startAutoplay();
-
-        // Testimonial scroll dots
-        var tTrack = document.getElementById('testimonial-track');
-        var tDots = document.querySelectorAll('.t-dot');
-        if (tTrack && tDots.length) {
-            tTrack.addEventListener('scroll', function() {
-                var idx = Math.round(tTrack.scrollLeft / tTrack.offsetWidth);
-                tDots.forEach(function(d, i) {
-                    d.classList.toggle('bg-primary', i === idx);
-                    d.classList.toggle('w-4', i === idx);
-                    d.classList.toggle('bg-white/25', i !== idx);
-                    d.classList.toggle('w-1.5', i !== idx);
-                });
-            }, { passive: true });
-        }
-    </script>
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 DriveFlo. Estimates, not tax advice. Not part of Uber, Lyft or DoorDash.</p>
+      <nav aria-label="More">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="delete.html">Delete account</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="road.js"></script>
+  <script>
+    // Prices as in the app. The store shows the final one.
+    var prices = { US: { year: 44.99, month: 4.99, money: 'USD' }, CA: { year: 64.99, month: 6.99, money: 'CAD' } };
+    var zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+    var chosen = {
+      country: /-CA$/.test(navigator.language) || /Toronto|Montreal|Vancouver|Edmonton|Calgary|Winnipeg|Regina|Halifax|Moncton|St_Johns|Whitehorse|Yellowknife/.test(zone) ? 'CA' : 'US',
+      period: 'year'
+    };
+    function show() {
+      var price = prices[chosen.country], yearly = chosen.period === 'year';
+      document.getElementById('price').textContent = '$' + price[chosen.period];
+      document.getElementById('per').textContent = price.money + ' a ' + chosen.period;
+      document.getElementById('note').textContent = yearly ? '7 days free. That’s $' + (price.year / 12).toFixed(2) + ' a month' : 'Cancel anytime';
+      document.getElementById('try').textContent = yearly ? 'Try 7 days free' : 'Get Pro';
+      document.querySelectorAll('.choice button').forEach(function (button) {
+        var name = button.dataset.country ? 'country' : 'period';
+        button.setAttribute('aria-pressed', String(button.dataset[name] === chosen[name]));
+      });
+    }
+    document.querySelectorAll('.choice button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        if (button.dataset.country) chosen.country = button.dataset.country; else chosen.period = button.dataset.period;
+        show();
+      });
+    });
+    show();
+  </script>
 </body>
 </html>

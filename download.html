@@ -1,246 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Download DriveFlo - Smart Mileage & Expense Tracker</title>
-    <meta name="description" content="Download DriveFlo for free on Google Play. Track mileage, expenses, and receipts. Get CRA and IRS-ready tax reports.">
-    <link rel="canonical" href="https://drivefloapp.com/download">
-    <link rel="icon" type="image/png" href="images/icon.png">
-    <link rel="apple-touch-icon" href="images/icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: { primary: '#2563EB', dark: '#080D16', darkLight: '#0F1A2E' },
-                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { background-color: #080D16; color: #fff; }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 50%, #06B6D4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-glow {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            pointer-events: none;
-        }
-
-        .store-btn {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 16px;
-            padding: 14px 20px;
-            transition: all 0.25s ease;
-            text-decoration: none;
-            width: 100%;
-        }
-        .store-btn:hover {
-            background: rgba(255,255,255,0.09);
-            border-color: rgba(255,255,255,0.22);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-        }
-        .store-btn.primary-btn {
-            background: linear-gradient(135deg, #1d4ed8, #2563EB);
-            border-color: transparent;
-            box-shadow: 0 8px 30px rgba(37,99,235,0.35);
-        }
-        .store-btn.primary-btn:hover {
-            background: linear-gradient(135deg, #1e40af, #1d4ed8);
-            box-shadow: 0 12px 40px rgba(37,99,235,0.5);
-        }
-        .store-btn.disabled-btn {
-            opacity: 0.45;
-            cursor: not-allowed;
-            pointer-events: none;
-        }
-
-        .feature-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
-            background: rgba(37,99,235,0.1);
-            border: 1px solid rgba(37,99,235,0.2);
-            border-radius: 999px;
-            font-size: 12px;
-            color: #93C5FD;
-            font-weight: 500;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .fade-in { animation: fadeUp 0.6s ease forwards; }
-        .delay-1 { animation-delay: 0.1s; opacity: 0; }
-        .delay-2 { animation-delay: 0.2s; opacity: 0; }
-        .delay-3 { animation-delay: 0.3s; opacity: 0; }
-
-        nav {
-            background: rgba(8,13,22,0.9);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get DriveFlo</title>
+  <meta name="description" content="Get DriveFlo free on Google Play. Track mileage, costs and income for your tax return.">
+  <meta name="theme-color" content="#D3E2FB">
+  <link rel="canonical" href="https://drivefloapp.com/download.html">
+  <meta property="og:title" content="Get DriveFlo">
+  <meta property="og:description" content="Get DriveFlo free on Google Play. Track mileage, costs and income for your tax return.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://drivefloapp.com/download.html">
+  <meta property="og:image" content="https://drivefloapp.com/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <link rel="preload" href="fonts/overpass-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
 </head>
-<body class="font-sans min-h-screen flex flex-col">
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="images/icon.png" alt="" width="40" height="40">DriveFlo</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="support.html">Support</a>
+      </nav>
 
-    <!-- Nav -->
-    <nav class="fixed top-0 left-0 right-0 z-50">
-        <div class="max-w-5xl mx-auto px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
-            <a href="/" class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl overflow-hidden ring-1 ring-white/10">
-                    <img src="images/icon.png" alt="DriveFlo" class="w-full h-full object-cover scale-125">
-                </div>
-                <span class="text-lg font-bold tracking-tight">DriveFlo</span>
-            </a>
-            <a href="/" class="text-sm text-white/50 hover:text-white transition-colors">← Back to Home</a>
-        </div>
-    </nav>
+    </div>
+  </header>
 
-    <!-- Main -->
-    <main class="flex-1 flex items-center justify-center px-4 pt-24 pb-16 relative overflow-hidden">
+  <main class="scene get">
+    <div aria-hidden="true">
+      <div class="sun"></div>
+      <svg class="cloud" style="left:12%;bottom:60%" viewBox="0 0 54 22"><circle cx="11" cy="15" r="7"/><circle cx="24" cy="11" r="11"/><circle cx="38" cy="13" r="9"/><rect x="8" y="12" width="42" height="10" rx="5"/></svg>
+      <div class="hills"></div>
+      <div class="front"><div class="car">
+        <svg class="beam" viewBox="0 0 110 34"><defs><linearGradient id="beam"><stop stop-color="#FFE9A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient></defs><path d="M0 6L110 0V34L0 13Z" fill="url(#beam)"/></svg>
+        <svg class="body" viewBox="0 0 242 88"><g transform="translate(242 0) scale(-1 1)"><path d="M8 58C8 45 14 40 30 37L66 32C82 14 96 8 120 8H146C168 8 182 18 196 32L220 37C231 40 234 46 234 56V62C234 66 231 68 227 68H14C10 68 8 66 8 62Z" fill="var(--car)"/><path d="M80 32C91 20 102 15 117 15V32ZM125 15H145C160 15 171 21 182 32H125Z" fill="var(--glass)"/><path d="M10 46h14c0 5-4 7-8 7H9z" fill="#FFC93C"/><path d="M234 46h-9v9h9z" fill="#FF6B5E"/><path d="M126 41h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg>
+        <svg class="wheel" style="left:15.3%" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#10151D"/><circle cx="17" cy="17" r="9" fill="#C9D3E2"/><path d="M17 9v16M9 17h16" stroke="#6B778A" stroke-width="2.4"/></svg>
+        <svg class="wheel" style="left:69%" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#10151D"/><circle cx="17" cy="17" r="9" fill="#C9D3E2"/><path d="M17 9v16M9 17h16" stroke="#6B778A" stroke-width="2.4"/></svg>
+      </div></div>
+    </div>
+    <div class="stand"><div class="sign"><div>
+      <h1>Get DriveFlo</h1>
+      <img class="qr" src="images/qr.svg" alt="QR code that opens this page on your phone" width="168" height="168">
+      <p class="on-computer">Scan with your phone’s camera</p>
+      <a class="button white wide" id="play" href="https://play.google.com/store/apps/details?id=com.driverflow.app"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.2v21.6L12.6 12z" fill="#4285F4"/><path d="M2 1.2L12.6 12l3.4-3.4z" fill="#34A853"/><path d="M2 22.8L12.6 12l3.4 3.4z" fill="#EA4335"/><path d="M16 8.6L12.6 12l3.4 3.4 5-2.7c.7-.4.7-1 0-1.4z" fill="#FBBC04"/></svg>Get it on Google Play</a>
+      <p>iPhone version coming soon</p>
+    </div></div></div>
+  </main>
 
-        <!-- Glows -->
-        <div class="hero-glow w-80 h-80 bg-blue-600/20 -top-10 left-1/2 -translate-x-1/2 absolute"></div>
-        <div class="hero-glow w-48 h-48 bg-cyan-500/10 bottom-20 right-10 absolute"></div>
-
-        <div class="max-w-md w-full mx-auto text-center relative z-10">
-
-            <!-- App Icon -->
-            <div class="fade-in flex justify-center mb-6">
-                <div class="w-24 h-24 rounded-3xl overflow-hidden ring-2 ring-white/10 shadow-2xl shadow-blue-900/50">
-                    <img src="images/icon.png" alt="DriveFlo" class="w-full h-full object-cover scale-110">
-                </div>
-            </div>
-
-            <!-- Heading -->
-            <div class="fade-in delay-1">
-                <h1 class="text-3xl md:text-4xl font-black tracking-tight mb-2">
-                    Download <span class="gradient-text">DriveFlo</span>
-                </h1>
-                <p class="text-white/45 text-sm md:text-base mb-6">
-                    Free to download. Start tracking mileage and expenses today.
-                </p>
-
-                <!-- Feature pills -->
-                <div class="flex flex-wrap gap-2 justify-center mb-8">
-                    <span class="feature-pill">
-                        <svg class="w-3 h-3 fill-green-400" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                        Free to start
-                    </span>
-                    <span class="feature-pill">
-                        <svg class="w-3 h-3 fill-blue-400" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm-1 15v-4H7l5-8v4h4l-5 8z"/></svg>
-                        Works offline
-                    </span>
-                    <span class="feature-pill">
-                        <svg class="w-3 h-3 fill-purple-400" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-                        CRA & IRS ready
-                    </span>
-                    <span class="feature-pill">7-day free trial</span>
-                </div>
-            </div>
-
-            <!-- Store Buttons -->
-            <div class="fade-in delay-2 flex flex-col gap-3 mb-8">
-
-                <!-- Google Play -->
-                <a href="https://play.google.com/store/apps/details?id=com.driverflow.app"
-                   target="_blank"
-                   id="play-store-btn"
-                   class="store-btn primary-btn">
-                    <svg viewBox="0 0 24 24" class="w-8 h-8 flex-shrink-0" fill="none">
-                        <path d="M3.18 23.76c.37.2.8.22 1.2.02l13.12-7.26L14 13 3.18 23.76z" fill="#EA4335"/>
-                        <path d="M20.47 10.6L17.5 8.97 13.71 12.5l3.79 3.54 2.99-1.65a1.85 1.85 0 000-3.79z" fill="#FBBC04"/>
-                        <path d="M3.18.24A1.84 1.84 0 002 1.93v20.14c0 .65.32 1.22.82 1.59L14 12 3.18.24z" fill="#4285F4"/>
-                        <path d="M4.38.22L14 12l3.5-3.03L5.58.2A1.84 1.84 0 004.38.22z" fill="#34A853"/>
-                    </svg>
-                    <div class="text-left">
-                        <div class="text-xs text-white/60 leading-none mb-0.5">GET IT ON</div>
-                        <div class="text-base font-bold leading-tight">Google Play</div>
-                    </div>
-                    <svg class="w-4 h-4 text-white/40 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                    </svg>
-                </a>
-
-                <!-- App Store (Coming Soon) -->
-                <div class="store-btn disabled-btn">
-                    <svg viewBox="0 0 24 24" class="w-8 h-8 flex-shrink-0" fill="white">
-                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                    </svg>
-                    <div class="text-left">
-                        <div class="text-xs text-white/60 leading-none mb-0.5">DOWNLOAD ON THE</div>
-                        <div class="text-base font-bold leading-tight">App Store</div>
-                    </div>
-                    <span class="ml-auto bg-primary/80 text-xs px-2.5 py-1 rounded-full font-semibold whitespace-nowrap">Coming Soon</span>
-                </div>
-            </div>
-
-            <!-- QR hint for desktop -->
-            <p class="fade-in delay-3 text-white/25 text-xs" id="desktop-hint">
-                On a computer? Scan the QR code or search <strong class="text-white/40">DriveFlo</strong> on Google Play.
-            </p>
-
-            <!-- QR Code (desktop only, hidden on mobile) -->
-            <div class="fade-in delay-3 hidden md:flex justify-center mt-5" id="qr-wrap">
-                <div class="bg-white rounded-2xl p-3">
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://play.google.com/store/apps/details?id=com.driverflow.app&bgcolor=ffffff&color=000000&margin=0"
-                         alt="QR Code to download DriveFlo on Google Play"
-                         class="w-32 h-32 rounded-xl">
-                </div>
-                <p class="text-white/25 text-xs mt-2 text-center">Scan with your phone camera</p>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="text-center py-6 px-4 border-t border-white/5 text-white/20 text-xs">
-        <p>&copy; 2026 DriveFlo · <a href="privacy.html" class="hover:text-white/50 transition-colors">Privacy</a> · <a href="terms.html" class="hover:text-white/50 transition-colors">Terms</a></p>
-    </footer>
-
-    <script>
-        // Device detection — auto-open Play Store on Android
-        var ua = navigator.userAgent || navigator.vendor || window.opera;
-        var isAndroid = /android/i.test(ua);
-        var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-
-        if (isAndroid) {
-            // Highlight the Play Store button and auto-navigate after brief delay
-            var btn = document.getElementById('play-store-btn');
-            btn.style.boxShadow = '0 0 0 2px #60A5FA, 0 12px 40px rgba(37,99,235,0.5)';
-            setTimeout(function() {
-                window.location.href = 'https://play.google.com/store/apps/details?id=com.driverflow.app';
-            }, 800);
-        }
-
-        // Hide QR + desktop hint on mobile
-        if (isAndroid || isIOS) {
-            var hint = document.getElementById('desktop-hint');
-            var qr = document.getElementById('qr-wrap');
-            if (hint) hint.style.display = 'none';
-            if (qr) qr.style.display = 'none';
-        }
-    </script>
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 DriveFlo</p>
+      <nav aria-label="More">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="delete.html">Delete account</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="road.js"></script>
+  <script>
+    // Android phones go straight on to the store
+    if (/android/i.test(navigator.userAgent)) setTimeout(function () { location.href = document.getElementById('play').href; }, 800);
+  </script>
 </body>
 </html>

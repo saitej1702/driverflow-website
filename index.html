@@ -4,158 +4,146 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DriveFlo: mileage and tax tracker for drivers</title>
-  <meta name="description" content="Track drives, costs and income, see what to set aside for tax, and share a clean mileage log. For rideshare and delivery drivers in the US and Canada.">
-  <meta name="theme-color" content="#D3E2FB">
+  <meta name="description" content="Track drives, costs and earnings, see your real pay per hour and what to set aside for tax. For rideshare and delivery drivers in the US and Canada.">
+  <meta name="theme-color" content="#091836">
   <link rel="canonical" href="https://drivefloapp.com/">
   <meta property="og:title" content="DriveFlo: mileage and tax tracker for drivers">
-  <meta property="og:description" content="Track drives, costs and income, see what to set aside for tax, and share a clean mileage log. For rideshare and delivery drivers in the US and Canada.">
+  <meta property="og:description" content="Track drives, costs and earnings, see your real pay per hour and what to set aside for tax. For rideshare and delivery drivers in the US and Canada.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://drivefloapp.com/">
   <meta property="og:image" content="https://drivefloapp.com/images/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/icon.png">
-  <link rel="preload" href="fonts/overpass-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
+  <link rel="preload" href="fonts/plex-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="images/city-wide.webp" media="(min-aspect-ratio: 1001/1000)">
+  <link rel="preload" as="image" href="images/city-tall.webp" media="(max-aspect-ratio: 1/1)">
+  <link rel="stylesheet" href="site.css?v=20261230">
 </head>
 <body>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="/"><img src="images/icon.png" alt="" width="40" height="40">DriveFlo</a>
+      <a class="brand" href="/"><svg viewBox="131 117 302 326" aria-hidden="true"><path fill="#fff" d="M139 117H270C368 117 433 184 433 278C433 346 396 404 336 430L276 203H250L187 443H139Q131 443 131 435V125Q131 117 139 117Z"/><path fill="#FFC93C" d="M259 223h9l2 24h-13zM257 270h13l2 35h-18zM254 335h20l2 44h-26zM250 417h27l2 26h-31z"/></svg>DriveFlo</a>
       <nav aria-label="Main">
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
+        <a href="/#day">How it works</a>
+        <a href="pricing.html">Pricing</a>
         <a href="support.html">Support</a>
       </nav>
-      <a class="button small" href="download.html">Get the app</a>
+      <a class="button white small" href="download.html">Get the app</a>
     </div>
   </header>
 
   <main>
-    <section class="scene hero">
-      <div aria-hidden="true">
-      <div class="sun"></div>
-      <svg class="cloud" style="left:22%;bottom:46%" viewBox="0 0 54 22"><circle cx="11" cy="15" r="7"/><circle cx="24" cy="11" r="11"/><circle cx="38" cy="13" r="9"/><rect x="8" y="12" width="42" height="10" rx="5"/></svg>
-      <div class="hills"></div>
-      <div class="front"><div class="car">
-        <svg class="beam" viewBox="0 0 110 34"><defs><linearGradient id="beam"><stop stop-color="#FFE9A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient></defs><path d="M0 6L110 0V34L0 13Z" fill="url(#beam)"/></svg>
-        <svg class="body" viewBox="0 0 242 88"><g transform="translate(242 0) scale(-1 1)"><path d="M8 58C8 45 14 40 30 37L66 32C82 14 96 8 120 8H146C168 8 182 18 196 32L220 37C231 40 234 46 234 56V62C234 66 231 68 227 68H14C10 68 8 66 8 62Z" fill="var(--car)"/><path d="M80 32C91 20 102 15 117 15V32ZM125 15H145C160 15 171 21 182 32H125Z" fill="var(--glass)"/><path d="M10 46h14c0 5-4 7-8 7H9z" fill="#FFC93C"/><path d="M234 46h-9v9h9z" fill="#FF6B5E"/><path d="M126 41h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg>
-        <svg class="wheel" style="left:15.3%" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#10151D"/><circle cx="17" cy="17" r="9" fill="#C9D3E2"/><path d="M17 9v16M9 17h16" stroke="#6B778A" stroke-width="2.4"/></svg>
-        <svg class="wheel" style="left:69%" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#10151D"/><circle cx="17" cy="17" r="9" fill="#C9D3E2"/><path d="M17 9v16M9 17h16" stroke="#6B778A" stroke-width="2.4"/></svg>
-      </div></div>
-    </div>
+    <section class="hero">
+      <div class="city">
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="images/city-tall.webp" width="1200" height="2100"><img src="images/city-wide.webp" alt="Austin at night from above, with a drive from downtown to the airport" width="3400" height="1800"></picture>
+        <svg class="route wide" viewBox="0 0 1700 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path class="glow" d="M458.9 761.3L449.8 759.0L447.6 758.5L445.2 757.9L443.2 757.4L441.1 756.8L429.6 753.9L425.1 752.7L423.2 752.2L420.9 751.7L409.3 748.7L404.9 747.6L401.1 746.7L389.4 743.6L385.7 742.7L370.4 738.8L366.3 737.7L368.3 735.9L379.4 726.0L389.6 717.0L392.6 714.3L389.7 713.6L380.6 711.4L374.6 710.0L361.2 706.8L357.4 705.9L354.6 705.3L327.4 698.8L323.9 698.0L327.1 695.6L338.1 687.5L348.1 680.2L350.2 678.7L352.5 677.0L357.1 673.6L360.2 671.3L365.8 667.1L367.2 666.1L369.6 664.4L371.1 663.2L373.6 661.4L374.9 660.4L380.0 656.7L385.6 652.5L388.8 650.2L394.5 646.0L398.4 643.1L400.3 641.7L402.2 640.3L403.7 639.2L405.3 638.1L417.1 629.3L419.1 627.9L420.5 626.8L431.0 619.1L432.4 618.1L436.2 615.2L437.9 614.0L440.3 612.2L441.9 611.1L443.3 610.0L445.5 608.4L448.1 606.5L456.3 601.5L458.1 599.6L461.2 597.3L464.4 595.1L472.0 590.4L476.0 587.8L477.7 586.7L482.0 584.0L489.4 579.3L493.3 576.8L494.9 575.8L496.8 574.5L499.2 573.0L503.9 570.0L506.9 568.2L508.9 567.0L510.9 565.8L512.7 564.6L515.6 562.8L520.6 559.7L529.8 554.1L533.9 551.5L538.2 549.1L539.7 548.2L541.5 547.2L547.5 543.4L555.4 538.5L566.6 531.6L568.1 530.6L569.7 529.6L571.4 528.5L573.9 526.8L575.2 525.8L576.5 524.5L578.2 522.8L580.0 521.1L582.8 518.4L585.2 516.0L587.6 513.6L589.0 512.2L590.1 510.9L591.2 509.5L591.9 508.2L592.9 506.5L593.9 504.9L594.7 503.5L596.1 502.7L597.0 501.1L597.2 499.4L598.0 497.9L598.9 496.4L599.7 495.0L600.6 493.6L601.6 491.8L602.4 490.5L603.3 488.9L604.3 487.5L606.2 485.8L607.7 484.7L609.4 483.6L611.7 482.5L616.5 480.6L634.4 473.5L636.3 472.8L638.5 472.0L639.9 471.5L643.4 470.5L646.0 469.8L648.3 469.2L651.1 468.6L653.7 468.0L655.3 467.6L657.9 467.0L659.9 466.5L662.2 466.0L663.8 465.6L665.7 465.1L669.8 464.1L673.1 463.4L675.3 462.9L679.3 461.9L683.0 461.0L687.3 460.0L689.8 459.4L691.8 458.9L695.2 458.1L697.1 457.7L701.1 456.7L704.0 456.0L706.4 455.8L708.5 455.3L710.0 455.0L712.3 454.4L713.8 454.1L715.3 453.7L718.9 452.0L720.5 451.2L722.4 450.2L724.6 449.2L726.8 448.5L728.5 448.2L730.1 447.9L732.0 447.7L735.7 447.4L737.5 447.3L739.9 447.2L742.3 447.2L745.8 447.1L748.6 447.1L752.8 447.2L764.9 447.6L768.5 447.7L772.4 447.8L782.5 447.9L802.4 447.9L811.9 447.8L823.3 447.5L825.8 447.4L828.6 447.3L830.6 447.2L835.5 447.1L838.0 447.0L840.5 446.9L844.0 446.7L847.4 446.6L850.3 446.4L853.7 446.2L857.8 445.9L862.2 445.6L864.2 445.4L866.9 445.2L869.8 444.9L872.8 444.6L875.6 444.4L878.3 444.1L881.7 443.7L884.2 443.4L888.5 442.9L892.7 442.4L897.5 441.9L901.4 441.5L904.3 441.2L907.4 441.0L912.0 440.6L916.0 440.4L922.1 440.0L926.8 439.8L930.9 439.6L933.5 439.5L937.8 439.4L944.3 439.2L949.0 439.2L958.0 439.1L964.1 439.0L970.1 439.0L973.7 439.0L976.8 439.0L982.7 439.1L984.8 439.2L987.1 439.2L989.4 439.3L995.4 439.4L1001.2 439.6L1005.2 439.6L1007.2 439.6L1010.1 439.6L1012.4 439.6L1014.2 439.6L1016.6 439.6L1019.7 439.5L1022.6 439.3L1025.3 439.2L1026.9 439.0L1029.2 438.7L1031.7 438.2L1033.2 437.4L1034.6 436.2L1033.7 434.7L1032.1 433.9L1029.0 432.5L1027.0 431.6L1025.7 430.6L1025.5 429.1L1026.6 426.7L1027.2 425.3L1028.1 423.1L1029.1 421.1L1030.3 419.8L1031.6 418.7L1033.4 417.2L1035.6 416.6L1037.0 416.0L1038.2 415.0L1039.9 414.8L1042.0 414.8L1043.7 414.9L1045.7 415.0L1047.5 415.1L1052.2 415.5L1059.8 416.1L1069.9 416.9L1074.1 417.2L1078.1 417.5L1079.6 417.7L1081.1 417.8L1084.1 418.1L1086.8 418.4L1089.3 418.7L1091.6 419.0L1093.5 419.3L1096.7 419.9L1102.5 421.1L1104.9 421.5L1106.9 422.0L1108.6 422.3L1110.5 422.7L1112.6 423.0L1115.3 423.4L1119.3 424.0L1122.1 424.3L1125.1 424.6L1126.7 424.8L1128.4 425.0L1130.0 425.1L1133.6 425.4L1136.4 425.7L1139.0 425.9L1140.8 426.0L1142.3 426.2L1144.7 426.3L1147.8 426.5L1152.0 426.8L1156.7 427.1L1158.7 427.2L1160.6 427.3L1162.6 427.3L1164.5 427.4L1166.4 427.5L1168.3 427.6L1170.1 427.6L1172.2 427.7L1175.3 427.7L1177.8 427.8L1183.6 427.8L1188.2 427.9L1190.2 427.9L1193.6 427.9L1195.6 427.8L1198.4 427.7L1200.4 427.6L1204.1 427.1L1207.2 426.6L1209.1 426.2L1207.8 425.3L1204.5 424.9L1202.5 424.6L1199.7 424.2L1194.0 423.3"/><path class="line" d="M458.9 761.3L449.8 759.0L447.6 758.5L445.2 757.9L443.2 757.4L441.1 756.8L429.6 753.9L425.1 752.7L423.2 752.2L420.9 751.7L409.3 748.7L404.9 747.6L401.1 746.7L389.4 743.6L385.7 742.7L370.4 738.8L366.3 737.7L368.3 735.9L379.4 726.0L389.6 717.0L392.6 714.3L389.7 713.6L380.6 711.4L374.6 710.0L361.2 706.8L357.4 705.9L354.6 705.3L327.4 698.8L323.9 698.0L327.1 695.6L338.1 687.5L348.1 680.2L350.2 678.7L352.5 677.0L357.1 673.6L360.2 671.3L365.8 667.1L367.2 666.1L369.6 664.4L371.1 663.2L373.6 661.4L374.9 660.4L380.0 656.7L385.6 652.5L388.8 650.2L394.5 646.0L398.4 643.1L400.3 641.7L402.2 640.3L403.7 639.2L405.3 638.1L417.1 629.3L419.1 627.9L420.5 626.8L431.0 619.1L432.4 618.1L436.2 615.2L437.9 614.0L440.3 612.2L441.9 611.1L443.3 610.0L445.5 608.4L448.1 606.5L456.3 601.5L458.1 599.6L461.2 597.3L464.4 595.1L472.0 590.4L476.0 587.8L477.7 586.7L482.0 584.0L489.4 579.3L493.3 576.8L494.9 575.8L496.8 574.5L499.2 573.0L503.9 570.0L506.9 568.2L508.9 567.0L510.9 565.8L512.7 564.6L515.6 562.8L520.6 559.7L529.8 554.1L533.9 551.5L538.2 549.1L539.7 548.2L541.5 547.2L547.5 543.4L555.4 538.5L566.6 531.6L568.1 530.6L569.7 529.6L571.4 528.5L573.9 526.8L575.2 525.8L576.5 524.5L578.2 522.8L580.0 521.1L582.8 518.4L585.2 516.0L587.6 513.6L589.0 512.2L590.1 510.9L591.2 509.5L591.9 508.2L592.9 506.5L593.9 504.9L594.7 503.5L596.1 502.7L597.0 501.1L597.2 499.4L598.0 497.9L598.9 496.4L599.7 495.0L600.6 493.6L601.6 491.8L602.4 490.5L603.3 488.9L604.3 487.5L606.2 485.8L607.7 484.7L609.4 483.6L611.7 482.5L616.5 480.6L634.4 473.5L636.3 472.8L638.5 472.0L639.9 471.5L643.4 470.5L646.0 469.8L648.3 469.2L651.1 468.6L653.7 468.0L655.3 467.6L657.9 467.0L659.9 466.5L662.2 466.0L663.8 465.6L665.7 465.1L669.8 464.1L673.1 463.4L675.3 462.9L679.3 461.9L683.0 461.0L687.3 460.0L689.8 459.4L691.8 458.9L695.2 458.1L697.1 457.7L701.1 456.7L704.0 456.0L706.4 455.8L708.5 455.3L710.0 455.0L712.3 454.4L713.8 454.1L715.3 453.7L718.9 452.0L720.5 451.2L722.4 450.2L724.6 449.2L726.8 448.5L728.5 448.2L730.1 447.9L732.0 447.7L735.7 447.4L737.5 447.3L739.9 447.2L742.3 447.2L745.8 447.1L748.6 447.1L752.8 447.2L764.9 447.6L768.5 447.7L772.4 447.8L782.5 447.9L802.4 447.9L811.9 447.8L823.3 447.5L825.8 447.4L828.6 447.3L830.6 447.2L835.5 447.1L838.0 447.0L840.5 446.9L844.0 446.7L847.4 446.6L850.3 446.4L853.7 446.2L857.8 445.9L862.2 445.6L864.2 445.4L866.9 445.2L869.8 444.9L872.8 444.6L875.6 444.4L878.3 444.1L881.7 443.7L884.2 443.4L888.5 442.9L892.7 442.4L897.5 441.9L901.4 441.5L904.3 441.2L907.4 441.0L912.0 440.6L916.0 440.4L922.1 440.0L926.8 439.8L930.9 439.6L933.5 439.5L937.8 439.4L944.3 439.2L949.0 439.2L958.0 439.1L964.1 439.0L970.1 439.0L973.7 439.0L976.8 439.0L982.7 439.1L984.8 439.2L987.1 439.2L989.4 439.3L995.4 439.4L1001.2 439.6L1005.2 439.6L1007.2 439.6L1010.1 439.6L1012.4 439.6L1014.2 439.6L1016.6 439.6L1019.7 439.5L1022.6 439.3L1025.3 439.2L1026.9 439.0L1029.2 438.7L1031.7 438.2L1033.2 437.4L1034.6 436.2L1033.7 434.7L1032.1 433.9L1029.0 432.5L1027.0 431.6L1025.7 430.6L1025.5 429.1L1026.6 426.7L1027.2 425.3L1028.1 423.1L1029.1 421.1L1030.3 419.8L1031.6 418.7L1033.4 417.2L1035.6 416.6L1037.0 416.0L1038.2 415.0L1039.9 414.8L1042.0 414.8L1043.7 414.9L1045.7 415.0L1047.5 415.1L1052.2 415.5L1059.8 416.1L1069.9 416.9L1074.1 417.2L1078.1 417.5L1079.6 417.7L1081.1 417.8L1084.1 418.1L1086.8 418.4L1089.3 418.7L1091.6 419.0L1093.5 419.3L1096.7 419.9L1102.5 421.1L1104.9 421.5L1106.9 422.0L1108.6 422.3L1110.5 422.7L1112.6 423.0L1115.3 423.4L1119.3 424.0L1122.1 424.3L1125.1 424.6L1126.7 424.8L1128.4 425.0L1130.0 425.1L1133.6 425.4L1136.4 425.7L1139.0 425.9L1140.8 426.0L1142.3 426.2L1144.7 426.3L1147.8 426.5L1152.0 426.8L1156.7 427.1L1158.7 427.2L1160.6 427.3L1162.6 427.3L1164.5 427.4L1166.4 427.5L1168.3 427.6L1170.1 427.6L1172.2 427.7L1175.3 427.7L1177.8 427.8L1183.6 427.8L1188.2 427.9L1190.2 427.9L1193.6 427.9L1195.6 427.8L1198.4 427.7L1200.4 427.6L1204.1 427.1L1207.2 426.6L1209.1 426.2L1207.8 425.3L1204.5 424.9L1202.5 424.6L1199.7 424.2L1194.0 423.3"/>
+          <circle class="place" cx="458.9" cy="761.3" r="4.5"/><circle class="place" cx="1194.0" cy="423.3" r="4"/>
+          <text x="475" y="781">Downtown</text><text x="1184" y="407">Airport</text>
+          <g class="car"><circle r="15"/><circle r="6.5"/></g>
+        </svg>
+        <svg class="route tall" viewBox="0 0 600 1050" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path class="glow" d="M243.1 878.9L235.1 879.3L233.0 879.4L230.9 879.5L229.1 879.6L227.1 879.7L216.6 880.2L212.4 880.4L210.6 880.5L208.5 880.6L197.5 881.1L193.3 881.3L189.7 881.5L178.3 882.0L174.6 882.1L159.4 882.9L155.2 883.1L155.4 881.1L156.1 870.3L156.8 860.5L157.0 857.6L154.1 857.7L144.9 858.1L138.9 858.4L125.1 859.0L121.1 859.2L118.2 859.3L89.2 860.6L85.3 860.7L86.1 857.9L88.6 848.3L90.8 839.7L91.4 837.9L91.9 835.9L92.9 831.9L93.6 829.3L94.8 824.4L95.6 821.2L96.6 817.8L98.0 812.4L99.2 807.7L99.9 805.0L101.1 800.2L102.0 796.9L102.4 795.3L102.8 793.8L103.6 791.3L106.0 781.5L106.5 779.9L109.0 770.2L110.1 765.9L111.0 762.6L111.6 760.2L112.1 758.4L112.6 756.3L115.3 750.6L115.1 748.7L115.8 746.2L116.6 743.8L118.8 738.6L120.0 735.6L121.7 731.5L123.8 726.4L124.9 723.6L125.9 721.1L126.5 719.5L128.0 716.3L128.9 714.3L130.0 711.6L131.4 708.5L132.8 705.1L135.6 699.1L136.8 696.4L138.3 693.8L139.3 691.7L141.0 687.8L143.2 682.7L146.4 675.4L147.2 673.4L148.3 670.6L148.4 668.3L148.4 666.7L148.4 665.0L148.4 662.4L148.4 660.1L148.4 657.9L148.3 656.1L148.0 654.5L147.4 652.8L146.8 651.2L146.3 649.8L146.4 648.0L145.7 646.2L144.6 644.8L144.0 643.4L143.5 641.9L142.6 639.5L142.0 637.9L141.3 636.0L140.8 634.6L140.7 632.3L141.3 630.6L142.4 629.0L144.6 626.9L152.6 619.4L154.6 617.8L155.9 616.9L158.5 615.4L161.4 614.0L162.9 613.2L165.2 612.1L166.7 611.3L168.3 610.5L169.8 609.8L171.8 608.8L173.6 607.9L175.4 607.0L176.9 606.3L179.0 605.3L181.3 604.1L182.8 603.4L185.6 602.0L188.7 600.5L190.3 599.7L191.7 599.3L193.3 598.7L195.0 597.8L196.5 597.0L197.8 595.4L198.9 593.7L200.2 592.4L201.7 591.7L203.8 591.1L206.1 590.6L208.8 590.2L210.4 590.0L212.8 589.8L214.7 589.6L217.6 589.5L225.9 589.1L228.4 589.0L231.0 588.8L237.7 588.3L250.5 587.2L256.5 586.6L263.5 585.8L266.5 585.3L270.7 584.8L273.7 584.4L275.7 584.1L277.6 583.8L279.3 583.5L281.2 583.2L283.5 582.7L285.9 582.3L288.4 581.7L290.0 581.4L291.6 581.0L294.5 580.3L296.2 579.8L299.7 578.9L301.9 578.3L304.3 577.7L306.3 577.2L307.8 576.9L309.4 576.6L311.8 576.1L314.0 575.7L317.2 575.2L319.7 574.8L321.9 574.5L325.6 574.0L329.1 573.6L331.7 573.3L336.5 572.9L339.8 572.5L343.0 572.3L344.9 572.2L346.7 572.0L349.8 571.8L352.2 571.7L356.7 571.5L359.8 571.4L361.9 571.3L364.4 571.1L366.6 570.9L369.3 570.6L372.0 570.1L373.7 569.6L375.0 568.7L374.7 567.2L373.1 566.3L370.1 565.2L368.5 564.7L367.1 563.8L365.5 561.1L364.7 559.4L364.0 557.8L363.5 556.3L363.6 554.1L364.8 553.1L366.7 552.1L368.6 552.1L372.2 552.2L376.4 552.4L381.9 552.7L384.1 552.8L386.3 552.9L387.9 553.0L389.5 553.1L391.7 553.3L393.7 553.5L395.6 553.8L400.1 554.6L402.3 555.0L404.3 555.4L406.0 555.6L407.5 555.8L409.6 556.0L411.9 556.3L413.6 556.4L415.3 556.5L417.1 556.6L419.8 556.7L421.5 556.8L424.2 556.9L426.3 556.9L428.5 557.0L430.4 557.0L432.3 556.9L434.0 556.9L435.8 556.9L438.4 556.7L441.0 556.6L443.0 556.5L445.4 556.3L447.4 556.1L449.6 555.5L451.1 554.8L448.7 554.0L446.2 553.7L443.3 553.3"/><path class="line" d="M243.1 878.9L235.1 879.3L233.0 879.4L230.9 879.5L229.1 879.6L227.1 879.7L216.6 880.2L212.4 880.4L210.6 880.5L208.5 880.6L197.5 881.1L193.3 881.3L189.7 881.5L178.3 882.0L174.6 882.1L159.4 882.9L155.2 883.1L155.4 881.1L156.1 870.3L156.8 860.5L157.0 857.6L154.1 857.7L144.9 858.1L138.9 858.4L125.1 859.0L121.1 859.2L118.2 859.3L89.2 860.6L85.3 860.7L86.1 857.9L88.6 848.3L90.8 839.7L91.4 837.9L91.9 835.9L92.9 831.9L93.6 829.3L94.8 824.4L95.6 821.2L96.6 817.8L98.0 812.4L99.2 807.7L99.9 805.0L101.1 800.2L102.0 796.9L102.4 795.3L102.8 793.8L103.6 791.3L106.0 781.5L106.5 779.9L109.0 770.2L110.1 765.9L111.0 762.6L111.6 760.2L112.1 758.4L112.6 756.3L115.3 750.6L115.1 748.7L115.8 746.2L116.6 743.8L118.8 738.6L120.0 735.6L121.7 731.5L123.8 726.4L124.9 723.6L125.9 721.1L126.5 719.5L128.0 716.3L128.9 714.3L130.0 711.6L131.4 708.5L132.8 705.1L135.6 699.1L136.8 696.4L138.3 693.8L139.3 691.7L141.0 687.8L143.2 682.7L146.4 675.4L147.2 673.4L148.3 670.6L148.4 668.3L148.4 666.7L148.4 665.0L148.4 662.4L148.4 660.1L148.4 657.9L148.3 656.1L148.0 654.5L147.4 652.8L146.8 651.2L146.3 649.8L146.4 648.0L145.7 646.2L144.6 644.8L144.0 643.4L143.5 641.9L142.6 639.5L142.0 637.9L141.3 636.0L140.8 634.6L140.7 632.3L141.3 630.6L142.4 629.0L144.6 626.9L152.6 619.4L154.6 617.8L155.9 616.9L158.5 615.4L161.4 614.0L162.9 613.2L165.2 612.1L166.7 611.3L168.3 610.5L169.8 609.8L171.8 608.8L173.6 607.9L175.4 607.0L176.9 606.3L179.0 605.3L181.3 604.1L182.8 603.4L185.6 602.0L188.7 600.5L190.3 599.7L191.7 599.3L193.3 598.7L195.0 597.8L196.5 597.0L197.8 595.4L198.9 593.7L200.2 592.4L201.7 591.7L203.8 591.1L206.1 590.6L208.8 590.2L210.4 590.0L212.8 589.8L214.7 589.6L217.6 589.5L225.9 589.1L228.4 589.0L231.0 588.8L237.7 588.3L250.5 587.2L256.5 586.6L263.5 585.8L266.5 585.3L270.7 584.8L273.7 584.4L275.7 584.1L277.6 583.8L279.3 583.5L281.2 583.2L283.5 582.7L285.9 582.3L288.4 581.7L290.0 581.4L291.6 581.0L294.5 580.3L296.2 579.8L299.7 578.9L301.9 578.3L304.3 577.7L306.3 577.2L307.8 576.9L309.4 576.6L311.8 576.1L314.0 575.7L317.2 575.2L319.7 574.8L321.9 574.5L325.6 574.0L329.1 573.6L331.7 573.3L336.5 572.9L339.8 572.5L343.0 572.3L344.9 572.2L346.7 572.0L349.8 571.8L352.2 571.7L356.7 571.5L359.8 571.4L361.9 571.3L364.4 571.1L366.6 570.9L369.3 570.6L372.0 570.1L373.7 569.6L375.0 568.7L374.7 567.2L373.1 566.3L370.1 565.2L368.5 564.7L367.1 563.8L365.5 561.1L364.7 559.4L364.0 557.8L363.5 556.3L363.6 554.1L364.8 553.1L366.7 552.1L368.6 552.1L372.2 552.2L376.4 552.4L381.9 552.7L384.1 552.8L386.3 552.9L387.9 553.0L389.5 553.1L391.7 553.3L393.7 553.5L395.6 553.8L400.1 554.6L402.3 555.0L404.3 555.4L406.0 555.6L407.5 555.8L409.6 556.0L411.9 556.3L413.6 556.4L415.3 556.5L417.1 556.6L419.8 556.7L421.5 556.8L424.2 556.9L426.3 556.9L428.5 557.0L430.4 557.0L432.3 556.9L434.0 556.9L435.8 556.9L438.4 556.7L441.0 556.6L443.0 556.5L445.4 556.3L447.4 556.1L449.6 555.5L451.1 554.8L448.7 554.0L446.2 553.7L443.3 553.3"/>
+          <circle class="place" cx="243.1" cy="878.9" r="4.5"/><circle class="place" cx="443.3" cy="553.3" r="4"/>
+          <text x="255" y="899">Downtown</text><text x="419" y="539">Airport</text>
+          <g class="car"><circle r="15"/><circle r="6.5"/></g>
+        </svg>
+      </div>
       <div class="wrap">
-        <div class="stand"><div class="sign"><div>
-          <h1>Every mile.<br>Every deduction.</h1>
-          <p>The mileage and tax app for rideshare and delivery drivers in the US and Canada.</p>
-          <div class="actions"><a class="button white" href="https://play.google.com/store/apps/details?id=com.driverflow.app"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.2v21.6L12.6 12z" fill="#4285F4"/><path d="M2 1.2L12.6 12l3.4-3.4z" fill="#34A853"/><path d="M2 22.8L12.6 12l3.4 3.4z" fill="#EA4335"/><path d="M16 8.6L12.6 12l3.4 3.4 5-2.7c.7-.4.7-1 0-1.4z" fill="#FBBC04"/></svg>Get it on Google Play</a><span>iPhone version coming soon</span></div>
-        </div></div></div>
-        <div class="phone"><img src="images/app-home.webp" alt="DriveFlo home screen with this month’s deductions, the last 7 days and today’s drives" width="720" height="1564"></div>
+        <h1>Know what you&nbsp;keep.</h1>
+        <p>Mileage, costs, earnings and tax in one app, for rideshare and delivery drivers in the US and&nbsp;Canada.</p>
+        <div class="actions"><a class="button white" href="https://play.google.com/store/apps/details?id=com.driverflow.app"><svg width="20" height="22" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.2v21.6L12.6 12z" fill="#4285F4"/><path d="M2 1.2L12.6 12l3.4-3.4z" fill="#34A853"/><path d="M2 22.8L12.6 12l3.4 3.4z" fill="#EA4335"/><path d="M16 8.6L12.6 12l3.4 3.4 5-2.7c.7-.4.7-1 0-1.4z" fill="#FBBC04"/></svg>Get it on Google Play</a><span>iPhone version coming soon</span></div>
+        <dl class="ride">
+          <div><dt>Miles</dt><dd id="miles">8.6</dd></div>
+          <div><dt>Time</dt><dd id="time">13:00</dd></div>
+          <div><dt>Deduction</dt><dd id="worth">$6.54</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section id="features">
+    <section class="year" id="year">
       <div class="wrap">
-        <div class="head"><h2>From first mile to tax return</h2></div>
-        <div class="views">
-        <article class="tile view">
-          <h3>Drives, sorted by day</h3>
-          <p>Press Start when you set off and End when you arrive. Costs and income sit next to them.</p>
-          <div class="phone"><img src="images/app-activity.webp" alt="Activity screen with today’s drives and a fuel cost" width="720" height="1564" loading="lazy"></div>
-        </article>
-        <article class="tile view">
-          <h3>Earnings from a file</h3>
-          <p>Pick a statement from Uber, Lyft or DoorDash. Check the weeks we read, then add them.</p>
-          <div class="phone"><img src="images/app-import.webp" alt="Import screen with weekly Uber earnings and app fees" width="720" height="1564" loading="lazy"></div>
-        </article>
-        <article class="tile view">
-          <h3>Know your next payment</h3>
-          <p>See your profit and what to set aside from each payout, before the quarter ends.</p>
-          <div class="phone"><img src="images/app-taxes.webp" alt="Taxes screen with the next quarterly payment, income, deductions and profit" width="720" height="1564" loading="lazy"></div>
-        </article>
-        <article class="tile view">
-          <h3>Ready if they ask</h3>
-          <p>The audit score shows how complete your records are, and what to fix.</p>
-          <div class="phone"><img src="images/app-audit.webp" alt="Audit score screen with a score of 100 and five checks" width="720" height="1564" loading="lazy"></div>
-        </article>
-        </div>
-        <div class="more">
-          <div class="tile"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3.6l2-5.4h12l2 5.4V16zM4 12.5h16M6 16v2.2M18 16v2.2"/></svg></span><span><b>Automatic drives</b><span>Records without a tap</span></span></div>
-          <div class="tile"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3.5l1.6-2.5h5.8l1.6 2.5H20v10.5H4zM8.8 13.5a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0"/></svg></span><span><b>Odometer photos</b><span>Proof for start and end</span></span></div>
-          <div class="tile"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M11 12.5l8-8M16 7.5l2.5 2.5"/></svg></span><span><b>Several cars</b><span>Each with its own log</span></span></div>
-          <div class="tile"><span class="badge cost"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9.5 8.5h5M9.5 12.5h5"/></svg></span><span><b>Receipt scanning</b><span>AI fills in the amount</span></span></div>
-          <div class="tile"><span class="badge cost"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6zM9 12h6M9 16h6"/></svg></span><span><b>PDF and spreadsheet</b><span>For you or your accountant</span></span></div>
-          <div class="tile"><span class="badge income"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.2a3.8 3.8 0 0 0 .6-7.5 5.8 5.8 0 0 0-11.2-1.2A4.4 4.4 0 0 0 7 18.5z"/></svg></span><span><b>Works offline</b><span>Syncs when you’re back</span></span></div>
-        </div>
+        <h2>What a year of driving really pays</h2>
+        <p class="sum"><span id="stage">Kept</span><strong id="sum">$28,694<small>.65</small></strong></p>
+        <div class="bar" id="bar" aria-hidden="true"><i style="--part: 18.255%"></i><i style="--part: 27.456%"></i><i style="--part: 1.78%"></i><b></b></div>
+        <dl class="keys">
+          <div class="key fees"><dt>App fees</dt><dd>−$9,975.75</dd></div>
+          <div class="key vehicle"><dt>Vehicle at the IRS rate</dt><dd>−$15,003.62</dd></div>
+          <div class="key other"><dt>Parking, tolls and phone</dt><dd>−$972.70</dd></div>
+          <div class="key kept"><dt>Kept</dt><dd>53¢ of every dollar</dd><dd>$19.35 an hour, after all costs</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section id="pricing" class="prices">
+    <section class="day" id="day">
       <div class="wrap">
-        <div class="head">
-          <h2>Free to track. Pro for tax time.</h2>
-          <div class="choices">
-            <div class="choice" role="group" aria-label="Country"><button type="button" data-country="US" aria-pressed="true">US</button><button type="button" data-country="CA" aria-pressed="false">Canada</button></div>
-            <div class="choice" role="group" aria-label="Paid"><button type="button" data-period="year" aria-pressed="true">Yearly</button><button type="button" data-period="month" aria-pressed="false">Monthly</button></div>
-          </div>
-        </div>
-        <div class="plans">
-          <div class="tile plan">
-            <h3>Free</h3>
-            <p class="price">$0</p>
-            <p class="note">No card needed</p>
-            <ul>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Unlimited drives, costs and income</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Automatic drives</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Receipt scanning</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Earnings import</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Deduction and profit totals</li>
-            </ul>
-            <a class="button soft wide" href="download.html">Start free</a>
-          </div>
-          <div class="sign plan"><div>
-            <h3>Pro</h3>
-            <p class="price"><span id="price">$44.99</span><small id="per">USD a year</small></p>
-            <p class="note" id="note">7 days free. That’s $3.75 a month</p>
-            <ul>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Everything in Free</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Mileage log and expenses as PDF or spreadsheet</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>All receipts in one PDF</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Quarterly tax estimates</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Audit score with tips</li>
-            </ul>
-            <a class="button white wide" href="download.html" id="try">Try 7 days free</a>
-          </div></div>
-        </div>
+        <h2>One day at work, all the way to the tax&nbsp;bill</h2>
+        <ol>
+          <li>
+            <h3>1 tap</h3>
+            <p>starts your work. Or let your phone notice the drive and start by itself.</p>
+            <div class="phone"><img src="images/app-overview.webp" alt="Overview screen with what the driver kept this month and the Start work button" width="1206" height="2622" loading="lazy"></div>
+          </li>
+          <li>
+            <h3>3 drives</h3>
+            <p>recorded while you drove them, with their miles, times and places.</p>
+            <div class="phone"><img src="images/app-activity.webp" alt="Activity screen with a day of work, its three drives and what it earned" width="1206" height="2622" loading="lazy"></div>
+          </li>
+          <li>
+            <h3>$20.15</h3>
+            <p>an hour is what you really made, after app fees and your vehicle.</p>
+            <div class="phone"><img src="images/app-earnings.webp" alt="Earnings screen with what the driver kept per hour and per mile" width="1206" height="2622" loading="lazy"></div>
+          </li>
+          <li>
+            <h3>11%</h3>
+            <p>is what to set aside from each payout, so the tax bill is already paid for.</p>
+            <div class="phone"><img src="images/app-taxes.webp" alt="Taxes screen with the estimated tax and four payment dates" width="1206" height="2622" loading="lazy"></div>
+          </li>
+        </ol>
+        <div class="stage first" aria-hidden="true"><div class="phone"><img class="on" src="images/app-overview.webp" alt="" width="1206" height="2622" loading="lazy"><img src="images/app-activity.webp" alt="" width="1206" height="2622" loading="lazy"><img src="images/app-earnings.webp" alt="" width="1206" height="2622" loading="lazy"><img src="images/app-taxes.webp" alt="" width="1206" height="2622" loading="lazy"></div><img class="card" src="images/app-live.webp" alt="" width="1119" height="396"></div>
       </div>
     </section>
 
-    <section class="scene end night">
-      <div aria-hidden="true">
-      <div class="sun"></div>
-      <svg class="cloud" style="left:30%;bottom:60%" viewBox="0 0 54 22"><circle cx="11" cy="15" r="7"/><circle cx="24" cy="11" r="11"/><circle cx="38" cy="13" r="9"/><rect x="8" y="12" width="42" height="10" rx="5"/></svg>
-      <div class="hills"></div>
-      <div class="front"><div class="car">
-        <svg class="beam" viewBox="0 0 110 34"><defs><linearGradient id="beam2"><stop stop-color="#FFE9A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient></defs><path d="M0 6L110 0V34L0 13Z" fill="url(#beam2)"/></svg>
-        <svg class="body" viewBox="0 0 242 88"><g transform="translate(242 0) scale(-1 1)"><path d="M8 58C8 45 14 40 30 37L66 32C82 14 96 8 120 8H146C168 8 182 18 196 32L220 37C231 40 234 46 234 56V62C234 66 231 68 227 68H14C10 68 8 66 8 62Z" fill="var(--car)"/><path d="M80 32C91 20 102 15 117 15V32ZM125 15H145C160 15 171 21 182 32H125Z" fill="var(--glass)"/><path d="M10 46h14c0 5-4 7-8 7H9z" fill="#FFC93C"/><path d="M234 46h-9v9h9z" fill="#FF6B5E"/><path d="M126 41h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg>
-        <svg class="wheel" style="left:15.3%" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#10151D"/><circle cx="17" cy="17" r="9" fill="#C9D3E2"/><path d="M17 9v16M9 17h16" stroke="#6B778A" stroke-width="2.4"/></svg>
-        <svg class="wheel" style="left:69%" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#10151D"/><circle cx="17" cy="17" r="9" fill="#C9D3E2"/><path d="M17 9v16M9 17h16" stroke="#6B778A" stroke-width="2.4"/></svg>
-      </div></div>
-    </div>
+    <section class="return">
       <div class="wrap">
-        <div class="stand"><div class="sign"><div>
+        <div class="say">
+          <h2>Your return, line by line</h2>
+          <p>DriveFlo writes the tax file, the mileage log and the income list from your own records, ready to copy or to send to your accountant.</p>
+          <div class="choice" role="group" aria-label="Country"><button type="button" data-country="US" aria-pressed="true">United States</button><button type="button" data-country="CA" aria-pressed="false">Canada</button></div>
+          <ul data-for="US"><li>Schedule C, with the IRS mileage rate</li><li>Quarterly payments and their dates</li><li>Tips and app fees, kept apart</li></ul>
+          <ul data-for="CA" hidden><li>Form T2125, with your real vehicle costs</li><li>The yearly write-off for your vehicle</li><li>GST/HST if you’re registered</li></ul>
+          <div class="score"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="90 100" transform="rotate(-90 50 50)"/><text x="50" y="50.500" text-anchor="middle" dominant-baseline="central">90</text></svg><p><b>Audit score</b>Shows how complete your records are, and what to fix.</p></div>
+        </div>
+        <div class="papers" data-for="US"><img src="images/paper-us-income.webp" alt="" width="1683" height="2178" loading="lazy"><img src="images/paper-us-miles.webp" alt="Mileage log of Alex Morgan" width="1683" height="2178" loading="lazy"><img src="images/paper-us-tax.webp" alt="Tax file of Alex Morgan, with the lines of Schedule C" width="1683" height="2178" loading="lazy"></div>
+        <div class="papers" data-for="CA" hidden><img src="images/paper-ca-income.webp" alt="" width="1683" height="2178" loading="lazy"><img src="images/paper-ca-miles.webp" alt="Mileage log of Jamie Tran" width="1683" height="2178" loading="lazy"><img src="images/paper-ca-tax.webp" alt="Tax file of Jamie Tran, with the lines of Form T2125" width="1683" height="2178" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="also">
+      <div class="wrap">
+        <h2 class="names">Uber, Lyft, DoorDash, Instacart, Amazon Flex, Skip, Grubhub, Walmart Spark <span>and over 40 more apps to choose&nbsp;from.</span></h2>
+        <dl><div><dt>Odometer photos</dt><dd>Proof for every vehicle, all year.</dd></div><div><dt>Receipt scanning</dt><dd>Fills in the amount and the date.</dd></div><div><dt>Statement import</dt><dd>Reads your earnings, fees and tips.</dd></div><div><dt>Cars, vans, small trucks</dt><dd>Each one with its own log.</dd></div><div><dt>Reminders</dt><dd>For tax dates and odometer photos.</dd></div><div><dt>Works offline</dt><dd>Catches up when you’re back.</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="end">
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="images/city-tall.webp"><img src="images/city-wide.webp" alt="" loading="lazy"></picture>
+      <div class="wrap">
+        <div>
           <h2>Your next drive counts.</h2>
-          <div class="actions"><a class="button white" href="https://play.google.com/store/apps/details?id=com.driverflow.app"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.2v21.6L12.6 12z" fill="#4285F4"/><path d="M2 1.2L12.6 12l3.4-3.4z" fill="#34A853"/><path d="M2 22.8L12.6 12l3.4 3.4z" fill="#EA4335"/><path d="M16 8.6L12.6 12l3.4 3.4 5-2.7c.7-.4.7-1 0-1.4z" fill="#FBBC04"/></svg>Get it on Google Play</a></div>
-        </div></div></div>
-        <div class="phone"><img src="images/app-night.webp" alt="DriveFlo home screen in its night colours" width="720" height="1564" loading="lazy"></div>
+          <div class="actions"><a class="button white" href="https://play.google.com/store/apps/details?id=com.driverflow.app"><svg width="20" height="22" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.2v21.6L12.6 12z" fill="#4285F4"/><path d="M2 1.2L12.6 12l3.4-3.4z" fill="#34A853"/><path d="M2 22.8L12.6 12l3.4 3.4z" fill="#EA4335"/><path d="M16 8.6L12.6 12l3.4 3.4 5-2.7c.7-.4.7-1 0-1.4z" fill="#FBBC04"/></svg>Get it on Google Play</a></div>
+        </div>
+        <div class="scan"><img src="images/qr.svg" alt="QR code that opens the download page" width="120" height="120" loading="lazy"><p>Scan with your phone’s camera</p></div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <p>&copy; 2026 DriveFlo. Estimates, not tax advice. Not part of Uber, Lyft or DoorDash.</p>
+      <p>&copy; 2026 DriveFlo. Estimates, not tax advice. Not part of Uber, Lyft or DoorDash. Drivers and amounts shown are examples. US state tax and Quebec income tax aren’t part of the estimate. City map &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
       <nav aria-label="More">
+        <a href="pricing.html">Pricing</a>
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
@@ -163,34 +151,12 @@
       </nav>
     </div>
   </footer>
-  <script src="road.js"></script>
   <script>
-    // Prices as in the app. The store shows the final one.
-    var prices = { US: { year: 44.99, month: 4.99, money: 'USD' }, CA: { year: 64.99, month: 6.99, money: 'CAD' } };
-    var zone = '';
-    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
-    var chosen = {
-      country: /-CA$/.test(navigator.language) || /Toronto|Montreal|Vancouver|Edmonton|Calgary|Winnipeg|Regina|Halifax|Moncton|St_Johns|Whitehorse|Yellowknife/.test(zone) ? 'CA' : 'US',
-      period: 'year'
-    };
-    function show() {
-      var price = prices[chosen.country], yearly = chosen.period === 'year';
-      document.getElementById('price').textContent = '$' + price[chosen.period];
-      document.getElementById('per').textContent = price.money + ' a ' + chosen.period;
-      document.getElementById('note').textContent = yearly ? '7 days free. That’s $' + (price.year / 12).toFixed(2) + ' a month' : 'Cancel anytime';
-      document.getElementById('try').textContent = yearly ? 'Try 7 days free' : 'Get Pro';
-      document.querySelectorAll('.choice button').forEach(function (button) {
-        var name = button.dataset.country ? 'country' : 'period';
-        button.setAttribute('aria-pressed', String(button.dataset[name] === chosen[name]));
-      });
-    }
-    document.querySelectorAll('.choice button').forEach(function (button) {
-      button.addEventListener('click', function () {
-        if (button.dataset.country) chosen.country = button.dataset.country; else chosen.period = button.dataset.period;
-        show();
-      });
-    });
-    show();
+    // The header is clear until the page moves
+    function clear() { document.documentElement.classList.toggle('at-top', scrollY < 8); }
+    addEventListener('scroll', clear, { passive: true });
+    clear();
   </script>
+  <script src="home.js?v=20261230"></script>
 </body>
 </html>

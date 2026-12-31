@@ -98,3 +98,57 @@ var clamp = function (n) { return Math.max(0, Math.min(1, n)); };
   buttons.forEach(function (button) { button.addEventListener('click', function () { choose(button.dataset.country); }); });
   if (/-CA$/.test(navigator.language) || /Toronto|Montreal|Vancouver|Edmonton|Calgary|Winnipeg|Regina|Halifax|Moncton|St_Johns|Whitehorse|Yellowknife/.test(zone)) choose('CA');
 })();
+
+// The drawings move once, when they come into view
+(function () {
+  var section = document.querySelector('.also');
+  if (calm || !('IntersectionObserver' in window)) return;
+  section.classList.add('moves');
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('seen');
+      seen.unobserve(entry.target);
+    });
+  }, { threshold: 0.5 });
+  section.querySelectorAll('.kit li').forEach(function (item) { seen.observe(item); });
+})();
+
+// On phones the day and the drawings are swiped, with a mark for each step
+document.querySelectorAll('.day ol, .kit').forEach(function (list) {
+  var steps = document.createElement('div'), items = Array.prototype.slice.call(list.children), stops = [];
+  steps.className = 'steps';
+  list.before(steps);
+  function mark() {
+    var end = list.scrollWidth - list.clientWidth, now = 0;
+    stops.forEach(function (stop, i) { if (Math.abs(stop - list.scrollLeft) < Math.abs(stops[now] - list.scrollLeft)) now = i; });
+    if (list.scrollLeft >= end - 2) now = stops.length - 1;
+    Array.prototype.forEach.call(steps.children, function (button, i) { if (i === now) button.setAttribute('aria-current', 'true'); else button.removeAttribute('aria-current'); });
+  }
+  function lay() {
+    steps.textContent = '';
+    stops = [];
+    steps.hidden = list.scrollWidth <= list.clientWidth + 2 || getComputedStyle(list).overflowX !== 'auto';
+    if (steps.hidden) return;
+    items.forEach(function (item) {
+      var stop = item.offsetLeft - items[0].offsetLeft;
+      if (stops.indexOf(stop) >= 0) return;
+      stops.push(stop);
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', item.querySelector('h3').textContent);
+      button.addEventListener('click', function () { list.scrollTo({ left: stop, behavior: calm ? 'auto' : 'smooth' }); });
+      steps.append(button);
+    });
+    mark();
+  }
+  lay();
+  addEventListener('resize', lay);
+  list.addEventListener('scroll', mark, { passive: true });
+  // The next pictures are ready before the first swipe
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (seen, near) {
+    if (!seen[0].isIntersecting) return;
+    near.disconnect();
+    if (!steps.hidden) list.querySelectorAll('img').forEach(function (image) { image.loading = 'eager'; });
+  }, { rootMargin: '600px' }).observe(list);
+});
